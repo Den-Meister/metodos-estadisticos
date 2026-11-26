@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<title>Metodos Estadisticos — Guia</title>
+<title>Métodos Estadísticos — Guía de estudio</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
   window.MathJax = { tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}, svg:{fontCache:'global'}, options:{enableMenu:false} };
@@ -72,13 +72,47 @@ tr:nth-child(even) td{background:#1A1A24}
 .simq .qnum{font-family:'Playfair Display',serif;font-weight:700;font-size:16px;color:var(--text)}
 .simq .qpts{font-size:11px;font-weight:700;color:var(--blue);background:var(--bl);padding:3px 10px;border-radius:20px}
 .simq .qbody{font-size:15px;line-height:1.7;background:var(--bl);padding:13px 15px;border-radius:6px;margin-bottom:10px;color:var(--text)}
+
+.ttab{font-size:11px;padding:10px 3px;min-width:0;white-space:nowrap;letter-spacing:0}
+.hdr{max-width:880px;margin:0 auto;padding:12px 16px 8px;color:var(--muted);font-size:12px}
+.hdr b{color:var(--text)}
+.k{color:var(--amber);font-weight:700}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:10px 0 14px}
+@media(max-width:560px){.calc-grid{grid-template-columns:repeat(2,1fr)}}
+.calc-grid label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.gin{background:var(--code);color:var(--text);border:1.5px solid var(--border);border-radius:8px;padding:9px 10px;font-family:'DM Sans',sans-serif;font-size:15px;width:100%}
+.gin.small{width:80px;padding:6px 8px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.chiplbl{font-size:12px;color:var(--muted)}
+.chip{background:var(--panel);border:1.5px solid var(--border);color:var(--text);border-radius:20px;padding:7px 14px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--blue);color:#0A0A10;border-color:var(--blue)}
+.chip.again{border-color:var(--red);color:var(--red)}
+.chip.got{border-color:var(--green);color:var(--green)}
+.calc-out table td:last-child{font-weight:600}
+.fc-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+.fc-bar select{background:var(--code);color:var(--text);border:1.5px solid var(--border);border-radius:8px;padding:8px;font-family:'DM Sans',sans-serif}
+.fc-only{font-size:13px;color:var(--muted)}
+.fc-count{font-size:12px;color:var(--muted);margin-bottom:8px}
+.fc-card{min-height:200px;background:var(--panel);border:1.5px solid var(--border);border-radius:12px;padding:22px 18px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;outline:none;overflow-x:auto}
+.fc-card.flipped{background:var(--gl);border-color:var(--green)}
+.fc-lbl{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+.fc-q{font-size:17px;font-weight:600;line-height:1.6}
+.fc-face{font-size:15px;line-height:1.7}
+.fc-hint{font-size:11px;color:var(--muted);margin-top:14px}
+.fc-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+@media(max-width:720px){table{display:block;overflow-x:auto}}
+@media (prefers-color-scheme: light){:root{color-scheme:dark;--bg:#15151E;--panel:#1F1F2B;--panelh:#282836;--text:#EAE6DE;--muted:#9C96A6;--border:#33333F;--nav:#0D0D14;--code:#0B0B12;--codetext:#E6E0D4;--blue:#6FB0EA;--bl:#182A3E;--green:#5FC088;--gl:#16291F;--amber:#E2A657;--al:#2C2611;--red:#F09090;--rl:#2E1919}html,body{background:#15151E;color:#EAE6DE}}
 </style>
 </head>
 <body>
 
+<div class="hdr"><b>EME 222 · Métodos Estadísticos</b> · UDD 2026-2 · Prof. Chany Sanhueza (sección 2)<br>Guía de estudio de los tres certámenes y el examen, con calculadora de notas y flashcards.</div>
 <nav class="topnav">
-  <button class="ttab active" onclick="showCert('c1')">Certamen 1</button>
-  <button class="ttab" onclick="showCert('c2')">Certamen 2</button>
+  <button class="ttab active" data-c="c1" onclick="showCert('c1',this)">Cert 1</button>
+  <button class="ttab" data-c="c2" onclick="showCert('c2',this)">Cert 2</button>
+  <button class="ttab" data-c="c3" onclick="showCert('c3',this)">Cert 3</button>
+  <button class="ttab" data-c="ex" onclick="showCert('ex',this)">&#9733; Examen</button>
+  <button class="ttab" data-c="tl" onclick="showCert('tl',this)">Útiles</button>
 </nav>
 
 <!-- ================= CERTAMEN 1 ================= -->
@@ -114,17 +148,23 @@ tr:nth-child(even) td{background:#1A1A24}
 <h1>1 · Variable Aleatoria Discreta</h1>
 <p class="sub">Esperanza, varianza y transformacion lineal</p>
 <div class="sol">
-\[ E(X)=\sum x\cdot P(X=x) \qquad E(X^2)=\sum x^2\cdot P(X=x) \]
-\[ Var(X)=E(X^2)-\big(E(X)\big)^2 \qquad \sigma=\sqrt{Var(X)} \]
+\[ E(X)=\sum x\cdot P(X=x) \]
+\[ E(X^2)=\sum x^2\cdot P(X=x) \]
+\[ Var(X)=E(X^2)-\big(E(X)\big)^2 \]
+\[ \sigma=\sqrt{Var(X)} \]
 <div class="cmt">Transformacion \(Y=aX+b\):</div>
-\[ E(Y)=a\,E(X)+b \qquad Var(Y)=a^2\,Var(X) \]
+\[ E(Y)=a\,E(X)+b \]
+\[ Var(Y)=a^2\,Var(X) \]
 </div>
 <div class="card r" style="margin-bottom:8px"><h4>&#9888;&#65039; Trampas</h4><p>\(E(X^2)\ne(E(X))^2\) (eleva cada valor ANTES de ponderar). En \(Var(aX+b)\) el \(a\) va al cuadrado sobre la VARIANZA; el \(+b\) desaparece.</p></div>
 <h3 class="sec">Ejemplo</h3>
 <div class="card b"><h4>Gasto por cliente</h4><p>\(x=10,20,30,40\); \(P=0{,}2/0{,}3/0{,}4/0{,}1\). \(Y=2X+5\).</p></div>
 <div class="sol">
-\[ E(X)=24 \qquad E(X^2)=660 \qquad Var(X)=660-24^2=84 \]
-\[ E(Y)=2(24)+5=53 \qquad Var(Y)=2^2(84)=336 \]
+\[ E(X)=24 \]
+\[ E(X^2)=660 \]
+\[ Var(X)=660-24^2=84 \]
+\[ E(Y)=2(24)+5=53 \]
+\[ Var(Y)=2^2(84)=336 \]
 </div>
 </div>
 
@@ -138,7 +178,8 @@ tr:nth-child(even) td{background:#1A1A24}
 <h3 class="sec">Ejemplo</h3>
 <div class="card b"><h4>Estimar \(\theta\)</h4><p>Se indica \(E(X)=\theta/4\). Muestra: 8,12,16,20.</p></div>
 <div class="sol">
-\[ \bar X=\frac{8+12+16+20}{4}=14 \qquad \frac{\theta}{4}=\bar X \Rightarrow \hat\theta=4(14)=56 \]
+\[ \bar X=\frac{8+12+16+20}{4}=14 \]
+\[ \frac{\theta}{4}=\bar X \Rightarrow \hat\theta=4(14)=56 \]
 </div>
 </div>
 
@@ -147,16 +188,19 @@ tr:nth-child(even) td{background:#1A1A24}
 <p class="sub">L → log → derivar → igualar a 0 → despejar</p>
 <div class="sol">
 <div class="lbl">Regla de oro al juntar el producto</div>
-\[ \text{exponente con }x_i \to \textstyle\sum x_i \qquad \text{exponente constante} \to n \qquad \text{base }x_i \to \textstyle\prod x_i \xrightarrow{\ln}\textstyle\sum\ln x_i \]
+\[ \text{exponente con }x_i \to \textstyle\sum x_i \]
+\[ \text{exponente constante} \to n \]
+\[ \text{base }x_i \to \textstyle\prod x_i \xrightarrow{\ln}\textstyle\sum\ln x_i \]
 <div class="lbl">Reglas del logaritmo</div>
 \[ \ln(AB)=\ln A+\ln B \quad \ln(A^k)=k\ln A \quad \ln(e^y)=y \quad \ln(A/B)=\ln A-\ln B \]
 </div>
-<div class="card r" style="margin-bottom:8px"><h4>&#9888;&#65039; Trampas</h4><p>Los exponentes se SUMAN (\(\sum x_i\)), nunca \(n\cdot x\). Lo que no tiene el parametro es constante → derivada 0.</p></div>
+<div class="card r" style="margin-bottom:8px"><h4>&#9888;&#65039; Trampas</h4><p>Los exponentes se SUMAN (\(\sum x_i\)), nunca \(n\cdot x\). Lo que no tiene el parametro es constante: si <b>suma</b>, su derivada es 0; si <b>multiplica</b> al parametro, se queda (ej.: \(\big((\theta+1)\sum\ln x_i\big)'=\sum\ln x_i\)). El ln de un producto es la suma de los ln: \(\ln\prod x_i=\sum\ln x_i\). Mas ejemplos (Pareto) en Examen → MV reforzado.</p></div>
 <h3 class="sec">Ejemplo — Exponencial</h3>
 <div class="card b"><h4>\(f(x;\lambda)=\lambda e^{-\lambda x}\), \(x>0\)</h4></div>
 <div class="sol">
 \[ L(\lambda)=\prod\lambda e^{-\lambda x_i}=\lambda^n e^{-\lambda\sum x_i} \]
-\[ \ell(\lambda)=n\ln\lambda-\lambda\sum x_i \qquad \ell'(\lambda)=\frac{n}{\lambda}-\sum x_i=0 \]
+\[ \ell(\lambda)=n\ln\lambda-\lambda\sum x_i \]
+\[ \ell'(\lambda)=\frac{n}{\lambda}-\sum x_i=0 \]
 \[ \hat\lambda=\frac{n}{\sum x_i}=\frac{1}{\bar X} \]
 </div>
 </div>
@@ -169,9 +213,11 @@ tr:nth-child(even) td{background:#1A1A24}
 <div class="card g"><h4>Mas eficiente</h4><p>Entre insesgados, el de menor \(Var(\hat\theta)\).</p></div>
 </div>
 <div class="sol">
-\[ \text{Sesgo}(\hat\theta)=E(\hat\theta)-\theta \qquad \text{ECM}=\text{Sesgo}^2+Var(\hat\theta) \]
+\[ \text{Sesgo}(\hat\theta)=E(\hat\theta)-\theta \]
+\[ \text{ECM}=\text{Sesgo}^2+Var(\hat\theta) \]
 <div class="cmt">Atajo (estimadores \(aX_1+bX_2+\cdots\), con \(E(X_i)=\mu\), \(Var(X_i)=\sigma^2\)):</div>
-\[ E=(a+b+\cdots)\mu \Rightarrow \text{insesgado si suman 1} \qquad Var=(a^2+b^2+\cdots)\sigma^2 \]
+\[ E=(a+b+\cdots)\mu \Rightarrow \text{insesgado si suman 1} \]
+\[ Var=(a^2+b^2+\cdots)\sigma^2 \]
 </div>
 <div class="card g" style="margin-bottom:8px"><h4>&#10003; Regla de oro</h4><p>Pesos suman 1 → insesgado. Menor suma de pesos al cuadrado → mas eficiente.</p></div>
 <h3 class="sec">Ejemplo</h3>
@@ -194,7 +240,8 @@ tr:nth-child(even) td{background:#1A1A24}
 <div class="simq"><div class="qhead"><span class="qnum">P2 — Momentos</span><span class="qpts">45 pts</span></div>
 <div class="qbody">Indicacion \(E(X)=\theta/5\). Muestra n=5: 10,14,18,22,26. a) estimador. b) valor.</div>
 <div class="coll"><button class="coll-btn" onclick="tog(this)">Ver solucion <span class="arr">&#9656;</span></button><div class="coll-body"><div class="sol">
-\[ \hat\theta=5\bar X \qquad \bar X=18 \Rightarrow \hat\theta=90 \]
+\[ \hat\theta=5\bar X \]
+\[ \bar X=18 \Rightarrow \hat\theta=90 \]
 </div></div></div></div>
 <div class="simq"><div class="qhead"><span class="qnum">P3 — Max Verosimil</span><span class="qpts">25 pts</span></div>
 <div class="qbody">\(f(x;\lambda)=\frac{\lambda^3}{2}x^2e^{-\lambda x}\), \(x>0\). Halle \(\hat\lambda\).</div>
@@ -308,9 +355,14 @@ tr:nth-child(even) td{background:#1A1A24}
 <div class="step"><div class="sn">1</div><div class="sb"><strong>¿Media o proporcion?</strong><p>Promedio (σ) o porcentaje (p).</p></div></div>
 <div class="step"><div class="sn">2</div><div class="sb"><strong>¿Dan N?</strong><p>Si → finita. No → infinita.</p></div></div>
 <div class="sol">
-<div class="lbl">Proporcion</div>\[ \text{inf: }n\ge\tfrac{Z^2pq}{e^2} \qquad \text{fin: }n\ge\tfrac{Z^2pqN}{e^2(N-1)+Z^2pq} \]
-<div class="lbl">Media</div>\[ \text{inf: }n\ge\big(\tfrac{Z\sigma}{e}\big)^2 \qquad \text{fin: }n\ge\tfrac{N(Z\sigma/e)^2}{N+(Z\sigma/e)^2-1} \]
-<div class="lbl">Error (despejar e)</div>\[ \text{media: }e=\tfrac{Z\sigma}{\sqrt n} \qquad \text{prop: }e=Z\sqrt{\tfrac{pq}{n}} \]
+<div class="lbl">Proporcion</div>\[ \text{inf: }n\ge\tfrac{Z^2pq}{e^2} \]
+\[ \text{fin: }n\ge\tfrac{Z^2pqN}{e^2(N-1)+Z^2pq} \]
+<div class="lbl">Media</div>\[ \text{inf: }n\ge\big(\tfrac{Z\sigma}{e}\big)^2 \]
+\[ \text{fin: }n\ge\tfrac{N(Z\sigma/e)^2}{N+(Z\sigma/e)^2-1} \]
+<div class="lbl">Error (despejar e)</div>\[ \text{media: }e=\tfrac{Z\sigma}{\sqrt n} \]
+\[ \text{prop: }e=Z\sqrt{\tfrac{pq}{n}} \]
+<div class="lbl">Error con poblacion finita (dan N)</div>\[ \text{media: }e=\tfrac{Z\sigma}{\sqrt n}\sqrt{\tfrac{N-n}{N-1}} \]
+\[ \text{prop: }e=Z\sqrt{\tfrac{pq}{n}\cdot\tfrac{N-n}{N-1}} \]
 </div>
 <div class="note"><strong>Reglas:</strong> sin p previo → p=0,5. Redondea SIEMPRE ARRIBA. Z: 90→1,645 · 95→1,96 · 99→2,576.</div>
 <div class="card a" style="margin-bottom:8px"><h4>Error &harr; n</h4><p>n depende de \(1/e^2\): bajar el error a la mitad → n se <b>cuadruplica</b> (×4). A un tercio → ×9.</p></div>
@@ -438,23 +490,797 @@ tr:nth-child(even) td{background:#1A1A24}
 </div>
 </div>
 
+
+<!-- ================= CERTAMEN 3 ================= -->
+<div id="c3" class="cert">
+<nav class="subnav">
+  <button class="tab active" onclick="showSub('c3','c3-inicio')">Inicio</button>
+  <button class="tab" onclick="showSub('c3','c3-simple')">1 · RLS sumatorias</button>
+  <button class="tab" onclick="showSub('c3','c3-interp')">2 · Interpretar</button>
+  <button class="tab" onclick="showSub('c3','c3-anova')">3 · ANOVA y F</button>
+  <button class="tab" onclick="showSub('c3','c3-t')">4 · Prueba t e IC</button>
+  <button class="tab" onclick="showSub('c3','c3-comp')">5 · R² aj. y modelos</button>
+  <button class="tab" onclick="showSub('c3','c3-compl')">6 · Completar salida</button>
+  <button class="tab" onclick="showSub('c3','c3-sim')">Simulacro</button>
+  <button class="tab" onclick="showSub('c3','c3-cheat')">Cheat Sheet</button>
+  <button class="tab hot" onclick="showSub('c3','c3-quince')">&#9733; Últimos 15 min</button>
+</nav>
+
+<div id="c3-inicio" class="subpage active">
+<h1>Certamen 3 — Regresión lineal</h1>
+<p class="sub">Regresión lineal simple (RLS) y múltiple (RLM) · Fuente: clases RLS partes 1–2, RLM parte 1, ayudantías 5–7 y Extra, pautas Control 3, Control 4 y Certamen 3</p>
+<div class="banner"><div class="bl">Idea clave</div><p>La regresión explica una variable <b>Y</b> (dependiente) con una o varias <b>X</b> (independientes). Casi todo el certamen es <b>leer una salida de Excel</b> y responder con frases fijas: ecuación, interpretación de coeficientes, calidad del modelo (R², R² ajustado, error típico), prueba F (modelo completo), prueba t (cada variable) e IC para cada β.</p></div>
+<div class="card a" style="margin-bottom:16px"><h4>&#9888;&#65039; Hábitos que cobran puntos</h4><p><strong>1.</strong> Sombrero en la ŷ de la ecuación (a los números no se les pone).<br><strong>2.</strong> 4 decimales, sin rellenar con ceros.<br><strong>3.</strong> Cada interpretación con contexto y unidades.<br><strong>4.</strong> En múltiple: "manteniendo constantes las demás variables" (sin la frase se descuentan 2 pts en la pauta del C3).<br><strong>5.</strong> En un IC: mencionar la confianza ("Con un 95% de confianza…"); sin ella, −1 pt.<br><strong>6.</strong> En las pruebas: escribir las hipótesis (4 pts por variable en la prueba t).</p></div>
+<h3 class="sec">Qué pide cada pregunta típica</h3>
+<table>
+<tr><th>Pregunta</th><th>Qué se responde</th><th>Pestaña</th></tr>
+<tr><td>Calcule r, β₀, β₁ con sumatorias</td><td>Promedios → S → r y β → recta → predicción</td><td>1</td></tr>
+<tr><td>Interprete r, R², R² aj., error típico</td><td>Frases tipo</td><td>2</td></tr>
+<tr><td>Escriba la ecuación / interprete un coeficiente</td><td>Columna "Coeficientes"; frase de β</td><td>2</td></tr>
+<tr><td>Complete la ANOVA / ¿el modelo es adecuado?</td><td>gl, SC, CM, F → prueba F</td><td>3</td></tr>
+<tr><td>¿Cada variable es significativa?</td><td>Prueba t por variable</td><td>4</td></tr>
+<tr><td>IC 95% para los coeficientes</td><td>β̂ ± t·EE + interpretación</td><td>4</td></tr>
+<tr><td>¿El Modelo 2 es más adecuado?</td><td>Significancia de todas las X + R² ajustado mayor</td><td>5</td></tr>
+<tr><td>Salida con casillas borradas</td><td>Relaciones entre casillas</td><td>6</td></tr>
+</table>
+<h3 class="sec">Cómo leer una salida de Excel</h3>
+<table>
+<tr><th>Bloque</th><th>Casilla</th><th>Qué es</th></tr>
+<tr><td rowspan="5">Estadísticas de la regresión</td><td>Coef. de correlación múltiple</td><td>En RLS es |r|</td></tr>
+<tr><td>Coef. de determinación R²</td><td>% de la variabilidad de Y explicada</td></tr>
+<tr><td>R² ajustado</td><td>R² que castiga variables de más (usar en múltiple)</td></tr>
+<tr><td>Error típico</td><td>RSE: desviación promedio de los residuos, en unidades de Y</td></tr>
+<tr><td>Observaciones</td><td>n</td></tr>
+<tr><td rowspan="2">ANÁLISIS DE VARIANZA</td><td>Regresión / Residuos / Total</td><td>gl, SC, CM, F</td></tr>
+<tr><td>Valor crítico de F (o Valor-p)</td><td>Valor-p de la <b>prueba F</b></td></tr>
+<tr><td rowspan="3">Tabla de coeficientes</td><td>Coeficientes</td><td>β̂ → la ecuación</td></tr>
+<tr><td>Error típico</td><td>EE de cada β̂ → IC y t</td></tr>
+<tr><td>Estadístico t / Probabilidad</td><td>Prueba t de cada variable</td></tr>
+</table>
+<div class="note"><strong>Regla para no confundir filas:</strong> ubica la fila por el <b>nombre de la variable</b> antes de copiar el número.</div>
+</div>
+
+<div id="c3-simple" class="subpage">
+<h1>1 · Regresión simple desde sumatorias</h1>
+<p class="sub">Sin Excel: solo n, Σx, Σy, Σx², Σy², Σxy · Fuente: formulario Control 4 / examen, pauta Control 3</p>
+<div class="step"><div class="sn">1</div><div class="sb"><strong>Promedios</strong><p>\(\bar x=\frac{\sum x_i}{n}\qquad \bar y=\frac{\sum y_i}{n}\)</p></div></div>
+<div class="step"><div class="sn">2</div><div class="sb"><strong>Las tres S</strong><p>Misma fórmula cambiando letras.</p></div></div>
+<div class="sol">
+\[ S_{XX}=\sum x_i^2-n\bar x^2 \]
+\[ S_{YY}=\sum y_i^2-n\bar y^2 \]
+\[ S_{XY}=\sum x_iy_i-n\,\bar x\,\bar y \]
+</div>
+<div class="step"><div class="sn">3</div><div class="sb"><strong>Coeficientes, r y R²</strong><p>Todo sale de las S.</p></div></div>
+<div class="sol">
+\[ \hat\beta_1=\frac{S_{XY}}{S_{XX}} \]
+\[ \hat\beta_0=\bar y-\hat\beta_1\,\bar x \]
+\[ \hat y=\hat\beta_0+\hat\beta_1X \]
+\[ r=\frac{S_{XY}}{\sqrt{S_{XX}\cdot S_{YY}}} \]
+\[ R^2=r^2\ \ (\text{solo en RLS}) \]
+\[ COV(X,Y)=\frac{S_{XY}}{n} \]
+</div>
+<div class="step"><div class="sn">4</div><div class="sb"><strong>Interpretar y predecir</strong><p>Frases de la pestaña 2. Predecir = reemplazar X en la recta.</p></div></div>
+<table>
+<tr><th>Pieza de la recta</th><th>Qué es</th><th>De dónde sale</th></tr>
+<tr><td>\(\hat y\)</td><td>Y estimada</td><td>Se escribe; es el resultado</td></tr>
+<tr><td>\(\hat\beta_0\)</td><td>Número solo (intercepto)</td><td>\(\bar y-\hat\beta_1\bar x\)</td></tr>
+<tr><td>\(\hat\beta_1\)</td><td>Multiplica a X (pendiente)</td><td>\(S_{XY}/S_{XX}\)</td></tr>
+</table>
+<div class="card r" style="margin-bottom:8px"><h4>&#9888;&#65039; Trampas</h4><p>Para \(\hat\beta_0\) usar \(\hat\beta_1\) con todos los decimales de la calculadora (2,666…; con 2,6667 redondeado sale 73,3325 y no 73,3333). La pauta del Control 3 dividió todo por n (varianzas y covarianza): da lo mismo, la n se cancela.</p></div>
+<h3 class="sec">Ejemplo — Control 3, P1 (pauta)</h3>
+<div class="card b"><h4>Horas de mano de obra (X) y costo de mano de obra (Y, M$)</h4><p>n = 10 · Σx = 250 · Σy = 1.400 · Σx² = 7.000 · Σy² = 204.000 · Σxy = 37.000</p></div>
+<div class="sol">
+\[ \bar x=25 \]
+\[ \bar y=140 \]
+\[ S_{XX}=7000-10\cdot25^2=750 \]
+\[ S_{YY}=204000-10\cdot140^2=8000 \]
+\[ S_{XY}=37000-10\cdot25\cdot140=2000 \]
+\[ r=\frac{2000}{\sqrt{750\cdot8000}}=0{,}8165 \]
+\[ \hat\beta_1=\frac{2000}{750}=2{,}6667 \]
+\[ \hat\beta_0=140-2{,}6667\cdot25=73{,}3333 \]
+\[ \hat y=73{,}3333+2{,}6667X \]
+\[ X=30:\ \hat y=73{,}3333+80=153{,}3333\ \text{M\$} \]
+</div>
+<div class="note"><strong>Interpretaciones:</strong> relación lineal positiva y fuerte (r = 0,8165) entre las horas y el costo de mano de obra. Por cada hora adicional, el costo total estimado aumenta en 2,6667 M$. Con 0 horas, el costo estimado es 73,3333 M$ (su sentido práctico depende de que 0 horas sea pertinente). Con 30 horas, el costo estimado es 153,3333 M$.</div>
+</div>
+
+<div id="c3-interp" class="subpage">
+<h1>2 · Interpretar (frases tipo)</h1>
+<p class="sub">Frases de la Ayudantía Extra y de las pautas · siempre con el contexto del enunciado</p>
+<div class="card b" style="margin-bottom:10px"><h4>r — correlación</h4><p>"Existe una relación lineal <b>[positiva / negativa]</b> y <b>[fuerte / moderada / débil]</b> (r = valor) entre <b>[X]</b> y <b>[Y]</b>." El signo da la dirección; el tamaño, la fuerza. Va de −1 a 1.</p></div>
+<div class="card b" style="margin-bottom:10px"><h4>R² — coeficiente de determinación</h4><p>"El <b>[R²·100]%</b> de la variabilidad total de <b>[Y]</b> es explicada por <b>[X]</b> a través del modelo de regresión lineal. El <b>[100 − ese %]%</b> restante se debe a otros factores no incluidos en el modelo."</p></div>
+<div class="card b" style="margin-bottom:10px"><h4>R² ajustado (en múltiple)</h4><p>"El <b>[R²aj·100]%</b> de la variabilidad de <b>[Y]</b> es explicada por <b>[las X]</b>, ajustando por el número de variables del modelo." Para evaluar la calidad, agregar un juicio ("buen / muy buen ajuste").</p></div>
+<div class="card b" style="margin-bottom:10px"><h4>Error típico (RSE)</h4><p>"El error típico (RSE = valor) mide la desviación promedio de los residuos. Indica que las estimaciones del modelo se desvían en promedio <b>[valor] [unidades de Y]</b> respecto a los valores reales de <b>[Y]</b>. Un RSE menor representa mayor precisión."</p></div>
+<div class="card g" style="margin-bottom:10px"><h4>β̂ de una variable</h4><p><b>Múltiple:</b> "Por cada <b>[1 unidad de X]</b> adicional, <b>[Y]</b> aumenta / disminuye en <b>|β̂|</b> <b>[unidades de Y]</b>, manteniendo constantes <b>[las otras X]</b>."<br><b>Simple:</b> la misma frase sin "manteniendo constantes".<br>La unidad de X sale del nombre de la variable (1 vendedor, 1 hora, 1 km). El signo decide aumenta / disminuye.</p></div>
+<div class="card g" style="margin-bottom:10px"><h4>β̂₀ — intercepto</h4><p>"Cuando <b>[las X]</b> valen 0, el <b>[Y]</b> estimado es β̂₀ <b>[unidades]</b>." Si X = 0 no tiene sentido en el contexto, aclararlo.</p></div>
+<div class="card g" style="margin-bottom:10px"><h4>Predicción</h4><p>Reemplazar cada X en la ecuación. "Para <b>[valores de X]</b>, el <b>[Y]</b> estimado es ŷ <b>[unidades]</b>." Si una variable se eliminó del modelo, no se usa.</p></div>
+<div class="card r" style="margin-bottom:10px"><h4>&#9888;&#65039; Trampas</h4><p>En R² y RSE decir <b>qué Y</b> (no solo "la variabilidad"). En RSE, lo que se desvía son <b>las estimaciones del modelo</b> respecto a los valores reales. En un β, verificar que la fila corresponda a la variable que se interpreta.</p></div>
+<div class="note"><strong>⧉ outside — fuerza de r:</strong> el curso solo dice "cerca de ±1 = fuerte". Guía común fuera del curso: |r| ≥ 0,7 fuerte · 0,4 a 0,7 moderada · &lt; 0,4 débil.</div>
+<h3 class="sec">Ejemplo — Control 4 (sección 2), P2a</h3>
+<div class="card b"><h4>Ingresos mensuales por alojamiento (Y, millones de pesos) y gasto en marketing digital (X)</h4><p>r = 0,8500 · R² = 0,7225 · RSE = 18,40</p></div>
+<div class="sol">
+<div class="cmt"><b>r:</b> Existe una relación lineal positiva y fuerte (r = 0,85) entre el gasto en marketing digital y los ingresos mensuales por alojamiento.</div>
+<div class="cmt"><b>R²:</b> El 72,25% de la variabilidad de los ingresos mensuales por alojamiento es explicada por el gasto en marketing digital a través del modelo; el 27,75% restante se debe a otros factores.</div>
+<div class="cmt"><b>RSE:</b> Las estimaciones del modelo se desvían en promedio 18,40 millones de pesos respecto a los ingresos reales observados.</div>
+</div>
+</div>
+
+<div id="c3-anova" class="subpage">
+<h1>3 · Tabla ANOVA y prueba F</h1>
+<p class="sub">¿El modelo completo sirve? · Fuente: clase RLS parte 2, pautas Control 4 y Certamen 3</p>
+<table>
+<tr><th>Fuente</th><th>gl</th><th>SC</th><th>CM</th><th>F</th></tr>
+<tr><td>Regresión</td><td>p (nº de X)</td><td>SCR</td><td>SCR / gl</td><td>CMR / CME</td></tr>
+<tr><td>Error (Residuos)</td><td>n − p − 1</td><td>SCE</td><td>SCE / gl</td><td>—</td></tr>
+<tr><td>Total</td><td>n − 1</td><td>SCT = SCR + SCE</td><td>—</td><td>—</td></tr>
+</table>
+<div class="note"><strong>Grados de libertad como cuenta de datos:</strong> hay n datos; calcular el promedio de Y gasta 1 → Total = n − 1. Cada X gasta 1 → Regresión = p. Lo que sobra es el Error = (n − 1) − p. Por eso reg + error = total. Calcular primero Total y Regresión; el Error sale restando.</div>
+<div class="card a" style="margin-bottom:8px"><h4>La letra k del formulario</h4><p>El formulario usa <b>k = número de parámetros</b> (las X más el intercepto, k = p + 1): CMR = SCReg/(k − 1), CME = SCRes/(n − k). Es el mismo número que p y n − p − 1. Algunas pautas y ayudantías usan k = nº de variables (n − k − 1): mismo resultado, distinta letra.</p></div>
+<h3 class="sec">Prueba F — 4 pasos</h3>
+<div class="step"><div class="sn">1</div><div class="sb"><strong>Hipótesis</strong><p>\(H_0:\ \beta_1=\beta_2=\dots=\beta_p=0\) (sin \(\beta_0\)) · \(H_1:\) al menos un \(\beta_i\ne0\)</p></div></div>
+<div class="step"><div class="sn">2</div><div class="sb"><strong>Estadístico</strong><p>F de la tabla (o \(F=CMR/CME\) si no viene).</p></div></div>
+<div class="step"><div class="sn">3</div><div class="sb"><strong>Decisión</strong><p>Valor-p de la ANOVA &lt; α → se rechaza \(H_0\). O región crítica: \(F&gt;F_{(gl\,reg;\,gl\,error;\,1-\alpha)}\) (tabla F: columna = gl reg, fila = gl error; si la fila no está, la más cercana).</p></div></div>
+<div class="step"><div class="sn">4</div><div class="sb"><strong>Conclusión en contexto</strong><p>"Con un 5% de significancia, el modelo es globalmente significativo, por lo que es adecuado para predecir [Y]."</p></div></div>
+<div class="card r" style="margin-bottom:8px"><h4>&#9888;&#65039; Trampas</h4><p>El Total no tiene CM ni F; la F va solo en la fila Regresión. En \(H_0\) los β van unidos con "=" (no con "+"). Si la salida trae el valor-p, usarlo: no hace falta tabla. α es 5% salvo que el enunciado diga otra cosa.</p></div>
+<h3 class="sec">Ejemplo 1 — ANOVA incompleta (Control 4, otra sección, Ej. 2)</h3>
+<div class="card b"><h4>k = 2 variables, n = 10 · SCReg = 500.000 · SCE = 20.000 · SCT = 520.000</h4></div>
+<div class="sol">
+\[ gl_{reg}=2 \]
+\[ gl_{error}=10-2-1=7 \]
+\[ gl_{total}=9 \]
+\[ CMR=\frac{500000}{2}=250000 \]
+\[ CME=\frac{20000}{7}=2857{,}1429 \]
+\[ F=\frac{250000}{2857{,}1429}=87{,}5 \]
+\[ R^2=\frac{500000}{520000}=0{,}9615 \]
+</div>
+<h3 class="sec">Ejemplo 2 — Prueba F (Control 4, sección 2, P1b)</h3>
+<div class="card b"><h4>Ventas mensuales con 3 variables, n = 15</h4><p>F = 14,67 · valor-p = 0,0004 · gl (3; 11)</p></div>
+<div class="sol">
+\[ H_0:\ \beta_1=\beta_2=\beta_3=0 \]
+\[ H_1:\ \text{al menos un }\beta_j\ne0 \]
+\[ \text{valor-p}=0{,}0004&lt;0{,}05\ \Rightarrow\ \text{se rechaza }H_0 \]
+\[ \text{o bien: } F=14{,}67&gt;F_{(3;11;0,95)}=3{,}59 \]
+<div class="cmt">Con un 5% de significancia, el modelo es globalmente significativo para predecir las ventas mensuales.</div>
+</div>
+</div>
+
+<div id="c3-t" class="subpage">
+<h1>4 · Prueba t e IC para β</h1>
+<p class="sub">¿Sirve cada variable? · Fuente: clase RLS parte 2, pautas Control 4 y Certamen 3</p>
+<div class="banner"><div class="bl">F vs t</div><p>La prueba <b>F</b> pregunta si el modelo <b>completo</b> sirve. La prueba <b>t</b> pregunta si <b>cada variable</b> sirve: una prueba por cada X.</p></div>
+<h3 class="sec">Prueba t — por cada variable</h3>
+<div class="step"><div class="sn">1</div><div class="sb"><strong>Hipótesis</strong><p>\(H_0:\ \beta_i=0\) (la variable no sirve) · \(H_1:\ \beta_i\ne0\) (sí sirve)</p></div></div>
+<div class="step"><div class="sn">2</div><div class="sb"><strong>Decisión</strong><p>Valor-p &lt; α → se rechaza \(H_0\). O \(|t|&gt;t_{(gl\,error;\,1-\alpha/2)}\). Si no viene t: \(t=\hat\beta_i/EE\).</p></div></div>
+<div class="step"><div class="sn">3</div><div class="sb"><strong>Conclusión por variable y general</strong><p>"Con un 5% de significancia, [X] es / no es significativa para explicar [Y]." Al final: cuáles son significativas.</p></div></div>
+<div class="card r" style="margin-bottom:8px"><h4>&#9888;&#65039; La regla clave</h4><p>Valor-p <b>chico</b> (&lt; 0,05) → se rechaza \(H_0\) → la variable <b>SÍ</b> es significativa. 0,00001 es menor que 0,05. El valor-p es la probabilidad de ver ese resultado si la variable no sirviera: si es muy chica, sí sirve.</p></div>
+<h3 class="sec">Ejemplo — Control 4 (sección 2), P2b · gl error = 9 → t = 2,2622</h3>
+<table>
+<tr><th></th><th>X₁ Marketing</th><th>X₂ Habitaciones</th></tr>
+<tr><td>Hipótesis</td><td>\(H_0:\beta_1=0\) · \(H_1:\beta_1\ne0\)</td><td>\(H_0:\beta_2=0\) · \(H_1:\beta_2\ne0\)</td></tr>
+<tr><td>Valor-p</td><td>0,0172 &lt; 0,05 → rechazo</td><td>0,0001 &lt; 0,05 → rechazo</td></tr>
+<tr><td>Con t</td><td>2,91 &gt; 2,2622 → rechazo</td><td>6,25 &gt; 2,2622 → rechazo</td></tr>
+</table>
+<div class="note"><strong>Conclusión:</strong> ambas variables son significativas para explicar los ingresos mensuales por alojamiento.</div>
+<h3 class="sec">IC para \(\beta_i\)</h3>
+<div class="sol">
+\[ IC(\beta_i;\,1-\alpha)=\hat\beta_i\pm t_{(n-k;\,1-\alpha/2)}\cdot\hat\sigma_{\hat\beta_i} \]
+\[ (gl = gl\ del\ error) \]
+</div>
+<div class="step"><div class="sn">1</div><div class="sb"><strong>Margen</strong><p>t · EE (EE = error típico de esa fila).</p></div></div>
+<div class="step"><div class="sn">2</div><div class="sb"><strong>Límites</strong><p>(β̂ − margen ; β̂ + margen), 4 decimales.</p></div></div>
+<div class="step"><div class="sn">3</div><div class="sb"><strong>Interpretar</strong><p>"Con un 95% de confianza, por cada [1 unidad de <b>la X del IC</b>] adicional, [Y] aumenta / disminuye entre [LI] y [LS] [unidades de Y], manteniendo constantes [<b>las otras X</b>]." Si el IC contiene el 0 → la variable no es significativa.</p></div></div>
+<div class="card r" style="margin-bottom:8px"><h4>&#9888;&#65039; Trampas</h4><p>La X del IC va en "por cada…"; las demás, en "manteniendo constante…". Límites negativos → "disminuye" (sin el signo menos). Escribir "entre a y b", sin paréntesis. "Los coeficientes" del modelo = un IC por cada variable (la pauta del C3 no hizo el del intercepto).</p></div>
+<h3 class="sec">Ejemplo — Control 4 (sección 2), P1c</h3>
+<div class="card b"><h4>Ventas mensuales (millones); X₁ publicidad digital (millones) · β̂₁ = 14,50 · EE = 3,20 · gl = 11</h4></div>
+<div class="sol">
+\[ t_{(11;\,0,975)}=2{,}2010 \]
+\[ 14{,}50\pm2{,}2010\cdot3{,}20=14{,}50\pm7{,}0432 \]
+\[ IC_{95\%}(\beta_1)=[7{,}4568\ ;\ 21{,}5432] \]
+<div class="cmt">Con un 95% de confianza, por cada millón de pesos adicional invertido en publicidad digital, las ventas mensuales aumentan entre 7,4568 y 21,5432 millones de pesos, manteniendo constantes las demás variables.</div>
+</div>
+</div>
+
+<div id="c3-comp" class="subpage">
+<h1>5 · R² ajustado y comparar modelos</h1>
+<p class="sub">Fuente: formulario C3 / examen, pauta Certamen 3 (semestre anterior)</p>
+<div class="sol">
+\[ R^2_{aj}=1-(1-R^2)\cdot\frac{n-1}{n-p-1} \]
+\[ \Big(=\frac{n-1}{n-k}\text{ con }k=p+1\Big) \]
+</div>
+<div class="note"><strong>Por qué existe:</strong> al agregar variables, el R² nunca baja aunque la variable no sirva. El R² ajustado castiga las variables que no aportan. En múltiple, la calidad del modelo se evalúa con el <b>R² ajustado</b>. p = número de X (filas de coeficientes menos la del intercepto = gl de regresión).</div>
+<h3 class="sec">"¿El Modelo 2 es más adecuado?" — dos argumentos</h3>
+<div class="step"><div class="sn">1</div><div class="sb"><strong>Significancia</strong><p>En el modelo elegido, <b>todas</b> las variables tienen valor-p &lt; 0,05.</p></div></div>
+<div class="step"><div class="sn">2</div><div class="sb"><strong>R² ajustado mayor</strong><p>Explica un mayor porcentaje de la variabilidad de Y, ajustando por el número de variables.</p></div></div>
+<div class="note"><strong>Extra opcional:</strong> error típico menor → predicciones más precisas. En la pauta del C3: 1 argumento = 12 pts, 2 argumentos = 20 pts.</div>
+<h3 class="sec">Ejemplo — Certamen 3 (semestre anterior), P4</h3>
+<div class="sol">
+<div class="cmt">Modelo 1 (3 variables): R² aj = 0,9994; tiempo de espera con valor-p 0,795 (no significativa). Modelo 2 (sin esa variable): R² aj = 0,9995; valores-p 0,0044 y 0,0074.</div>
+<div class="cmt"><b>Respuesta:</b> Sí, el Modelo 2 es más adecuado porque (1) todas sus variables son significativas para predecir el costo operativo diario (valor-p &lt; 0,05) y (2) su R² ajustado es mayor (0,9995 &gt; 0,9994).</div>
+</div>
+<div class="card a" style="margin-bottom:8px"><h4>Cuando los argumentos se contradicen</h4><p>Si el modelo con más variables tiene R² ajustado mayor pero alguna variable no es significativa: mencionar ambos criterios y concluir con cautela ("mejora el ajuste, pero incluye una variable no significativa que se recomendaría evaluar o eliminar"). El criterio del curso es eliminar las variables no significativas. (Respuesta modelo elaborada a partir de los criterios de la pauta; el ejercicio de origen no trae pauta.)</p></div>
+</div>
+
+<div id="c3-compl" class="subpage">
+<h1>6 · Completar una salida borrada</h1>
+<p class="sub">Fuente: EJERCICIOS PRÁCTICOS (ayudante), formulario</p>
+<table>
+<tr><th>Si falta…</th><th>Se saca con…</th></tr>
+<tr><td>gl</td><td>Regresión = p · Error = n − p − 1 · Total = n − 1</td></tr>
+<tr><td>SC</td><td>SCT = SCR + SCE</td></tr>
+<tr><td>CM</td><td>SC / gl (al revés: SC = CM · gl)</td></tr>
+<tr><td>F</td><td>CMR / CME</td></tr>
+<tr><td>R²</td><td>SCR / SCT</td></tr>
+<tr><td>R² ajustado</td><td>1 − (1 − R²)(n − 1)/(n − p − 1)</td></tr>
+<tr><td>Error típico (RSE)</td><td>\(\sqrt{CME}=\sqrt{SCE/(n-k)}\)</td></tr>
+<tr><td>t de un coeficiente</td><td>β̂ / EE</td></tr>
+<tr><td>EE de un coeficiente</td><td>β̂ / t (siempre positivo)</td></tr>
+</table>
+<div class="note"><strong>Orden:</strong> gl → SC → CM → F → R² → RSE → t / EE.</div>
+<h3 class="sec">Ejemplo — EJERCICIOS PRÁCTICOS, Ej. 2</h3>
+<div class="card b"><h4>Arriendo mensual (UF) con superficie, distancia al metro y antigüedad · n = 20</h4><p>SCR = 340 · SCE = 60 · gl error = 16 · R² aj = 0,8219 · X₁: β̂ = 0,25, EE = 0,032 · X₂: β̂ = −0,6, t = −3</p></div>
+<div class="sol">
+\[ gl_{reg}=3 \]
+\[ SCT=400 \]
+\[ CMR=\frac{340}{3}=113{,}3333 \]
+\[ CME=\frac{60}{16}=3{,}75 \]
+\[ F=\frac{113{,}3333}{3{,}75}=30{,}2222 \]
+\[ R^2=\frac{340}{400}=0{,}85 \]
+\[ RSE=\sqrt{3{,}75}=1{,}9365 \]
+\[ t_{X_1}=\frac{0{,}25}{0{,}032}=7{,}8125 \]
+\[ EE_{X_2}=\frac{-0{,}6}{-3}=0{,}2 \]
+<div class="cmt">Chequeo: \(1-(1-0{,}85)\cdot19/16=0{,}8219\) ✔ coincide con la salida.</div>
+</div>
+</div>
+
+<div id="c3-sim" class="subpage">
+<h1>Simulacro — Certamen 3</h1>
+<p class="sub">Resolver por escrito antes de abrir las soluciones. Enunciados de la Ayudantía 6 y de la Guía de regresión múltiple; soluciones elaboradas como ayuda de estudio, no son la pauta del profesor.</p>
+<div class="simq"><div class="qhead"><span class="qnum">Pregunta 1</span><span class="qpts">RLS</span></div>
+<div class="qbody">Una empresa de calzado industrial analiza las horas de operación de maquinaria (X) y el costo total de mantenimiento (Y, en miles de pesos) en 10 períodos: n = 10 · Σx = 300 · Σy = 1.500 · Σx² = 10.000 · Σy² = 245.000 · Σxy = 48.500.<br>a) Calcule e interprete r. b) Determine β̂₀ y β̂₁ y escriba el modelo. c) Interprete ambos coeficientes. d) Estime el costo para 35 horas.</div>
+<div class="coll"><button class="coll-btn" onclick="tog(this)">Ver solución <span class="arr">&#9654;</span></button><div class="coll-body">
+<div class="sol">
+\[ \bar x=30 \]
+\[ \bar y=150 \]
+\[ S_{XX}=1000 \]
+\[ S_{YY}=20000 \]
+\[ S_{XY}=3500 \]
+\[ r=\frac{3500}{\sqrt{1000\cdot20000}}=0{,}7826 \]
+\[ \hat\beta_1=3{,}5 \]
+\[ \hat\beta_0=150-3{,}5\cdot30=45 \]
+\[ \hat y=45+3{,}5X \]
+\[ X=35:\ \hat y=167{,}5 \]
+</div>
+<p>☐ r: relación lineal positiva y fuerte (r = 0,7826) entre las horas de operación y el costo de mantenimiento.<br>☐ β̂₁: por cada hora adicional de operación, el costo de mantenimiento aumenta en 3,5 miles de pesos.<br>☐ β̂₀: con 0 horas, el costo estimado es 45 miles de pesos (sentido práctico discutible).<br>☐ d): con 35 horas, el costo estimado es 167,5 miles de pesos.</p>
+</div></div></div>
+<div class="simq"><div class="qhead"><span class="qnum">Pregunta 2</span><span class="qpts">RLM</span></div>
+<div class="qbody">Una institución explica el resultado de una evaluación de competencias digitales con horas de uso de la plataforma (X₁), recursos descargados (X₂), participaciones en foros (X₃) y asistencia a talleres (X₄). n = 50.<br>ANOVA: SCR = 720 (gl 4) · SCE = 900 (gl 45) · SCT = 1620 (gl 49).<br>Coeficientes (EE): intercepto 30,0 (7,0) · X₁ 1,10 (0,35) · X₂ 0,08 (0,04) · X₃ 0,50 (0,22) · X₄ −0,15 (0,18).<br>a) Complete la ANOVA. b) Calcule e interprete R² y R² ajustado. c) Prueba F al 5%. d) IC 95% para cada coeficiente de las X (t = 2,0141) y significancia. e) Interprete β̂₃.</div>
+<div class="coll"><button class="coll-btn" onclick="tog(this)">Ver solución <span class="arr">&#9654;</span></button><div class="coll-body">
+<div class="sol">
+\[ CMR=\frac{720}{4}=180 \]
+\[ CME=\frac{900}{45}=20 \]
+\[ F=\frac{180}{20}=9 \]
+\[ R^2=\frac{720}{1620}=0{,}4444 \]
+\[ R^2_{aj}=1-(1-0{,}4444)\cdot\frac{49}{45}=0{,}3951 \]
+\[ F=9&gt;F_{(4;45;0,95)}\approx2{,}61\ (\text{fila }40)\Rightarrow\text{se rechaza }H_0 \]
+\[ X_1:\ 1{,}10\pm0{,}7049=(0{,}3951;\,1{,}8049) \]
+\[ X_2:\ 0{,}08\pm0{,}0806=(-0{,}0006;\,0{,}1606) \]
+\[ X_3:\ 0{,}50\pm0{,}4431=(0{,}0569;\,0{,}9431) \]
+\[ X_4:\ -0{,}15\pm0{,}3625=(-0{,}5125;\,0{,}2125) \]
+</div>
+<p>☐ R²: el 44,44% de la variabilidad del resultado es explicada por el modelo; R² aj: 39,51% ajustando por el número de variables (ajuste bajo).<br>☐ F: H₀: β₁ = β₂ = β₃ = β₄ = 0; al menos uno ≠ 0 → el modelo es globalmente significativo al 5%.<br>☐ Significativas: X₁ y X₃ (IC sin el 0). No significativas: X₂ (el IC contiene el 0, por muy poco) y X₄.<br>☐ e): Por cada participación adicional en foros, el resultado aumenta en 0,50 puntos, manteniendo constantes las demás variables.</p>
+</div></div></div>
+</div>
+
+<div id="c3-cheat" class="subpage">
+<h1>Cheat Sheet — Certamen 3</h1>
+<p class="sub">Cómo decidir e interpretar</p>
+<table>
+<tr><th>Pide…</th><th>Hacer</th></tr>
+<tr><td>Modelo desde sumatorias</td><td>Promedios → S_XX, S_YY, S_XY → β̂₁ = S_XY/S_XX → β̂₀ = ȳ − β̂₁x̄ → r</td></tr>
+<tr><td>Ecuación desde Excel</td><td>Columna Coeficientes con signos; ŷ con sombrero</td></tr>
+<tr><td>¿Modelo adecuado?</td><td>Prueba F: hipótesis → valor-p ANOVA o F vs F crítico → conclusión</td></tr>
+<tr><td>¿Cada variable significativa?</td><td>Prueba t por variable: hipótesis → valor-p &lt; 0,05 → conclusión general</td></tr>
+<tr><td>IC para β</td><td>β̂ ± t·EE (gl del error) + interpretación con confianza</td></tr>
+<tr><td>Calidad del modelo</td><td>R² (simple) o R² ajustado (múltiple) + error típico</td></tr>
+<tr><td>¿Modelo 2 mejor?</td><td>Todas significativas + R² ajustado mayor</td></tr>
+<tr><td>Casillas borradas</td><td>gl → SC → CM → F → R² → RSE → t/EE</td></tr>
+</table>
+<div class="trap"><span>&#128683;</span><span>Valor-p chico → rechazo H₀ → variable / modelo SÍ significativo.</span></div>
+<div class="trap"><span>&#128683;</span><span>gl: Total = n − 1; Regresión = nº de X (sin intercepto); Error = la resta.</span></div>
+<div class="trap"><span>&#128683;</span><span>Total sin CM ni F. RSE = √CME. EE siempre positivo.</span></div>
+<div class="trap"><span>&#128683;</span><span>Ubicar la fila por el nombre de la variable antes de copiar el número.</span></div>
+</div>
+
+<div id="c3-quince" class="subpage">
+<h1>&#9733; Últimos 15 min — Certamen 3</h1>
+<div class="banner gold"><div class="bl">Kit</div><p>Hipótesis escritas · valor-p &lt; 0,05 → significativo · "manteniendo constantes las demás" · "Con un 95% de confianza" · 4 decimales · contexto y unidades en cada frase.</p></div>
+<div class="sol">
+\[ F=\frac{CMR}{CME} \]
+\[ t=\frac{\hat\beta}{EE} \]
+\[ IC=\hat\beta\pm t\cdot EE \]
+\[ R^2=\frac{SCR}{SCT} \]
+\[ RSE=\sqrt{CME} \]
+\[ SCT=SCR+SCE \]
+\[ gl:\ p\ \ |\ \ n-p-1\ \ |\ \ n-1 \]
+</div>
+<div class="note"><strong>Frases:</strong> r → dirección + fuerza + X e Y. R² → "% de la variabilidad de Y explicada por X". RSE → "las estimaciones se desvían en promedio … [unidades de Y]". β → "por cada 1 [unidad de X] adicional, Y aumenta/disminuye en …".</div>
+</div>
+</div>
+
+<!-- ================= EXAMEN ================= -->
+<div id="ex" class="cert">
+<nav class="subnav">
+  <button class="tab active" onclick="showSub('ex','ex-inicio')">Inicio</button>
+  <button class="tab" onclick="showSub('ex','ex-decide')">Qué usar cuándo</button>
+  <button class="tab" onclick="showSub('ex','ex-mv')">MV reforzado</button>
+  <button class="tab" onclick="showSub('ex','ex-ic')">IC: leer bien</button>
+  <button class="tab" onclick="showSub('ex','ex-muestra')">Muestreo: n, e y teoría</button>
+  <button class="tab hot" onclick="showSub('ex','ex-last')">&#9733; Última lectura</button>
+</nav>
+
+<div id="ex-inicio" class="subpage active">
+<h1>Examen — Métodos Estadísticos</h1>
+<p class="sub">Acumulativo · 30% de la nota final · nota mínima 3,0 (con menos de 3,0 se reprueba) · Fuente: temario y formulario del examen, pauta del examen del semestre anterior</p>
+<div class="card b" style="margin-bottom:12px"><h4>Leyenda</h4><p><span class="k">Naranja</span> = término para recordar · ⧉ = no viene de los materiales del curso (outside) o es material de clase sin verificar en un documento (class-sourced).</p></div>
+<h3 class="sec">Temario → dónde estudiarlo en esta página</h3>
+<table>
+<tr><th>Unidad</th><th>Temario</th><th>Pestañas</th></tr>
+<tr><td>Estimación</td><td>Máxima verosimilitud y/o momentos</td><td>C1 · 2, 3 + Examen · MV reforzado</td></tr>
+<tr><td>IC dos poblaciones</td><td>Diferencia de medias (todos los casos), diferencia de proporciones, cociente de varianzas</td><td>C2 · 1, 2, 5 + Examen · IC: leer bien</td></tr>
+<tr><td>Muestreo</td><td>MAS y estratificado</td><td>C2 · 3, 4, 6 + Examen · Muestreo</td></tr>
+<tr><td>Regresión</td><td>Salidas computacionales, coeficientes, IC y pruebas t y F</td><td>C3 completo</td></tr>
+</table>
+<div class="note"><strong>Fuera del temario del examen:</strong> propiedades de estimadores (sesgo, eficiencia, ECM) y la VAD como tema propio (sus fórmulas sí vienen en el formulario y sirven para construir E(X) en momentos).</div>
+<h3 class="sec">Formulario del examen</h3>
+<div class="g2">
+<div class="card g"><h4>Viene</h4><p>E y V de una variable discreta y sus propiedades · todos los IC de dos poblaciones (incluido el ν de Welch) · tamaños de muestra de media y proporción (finita e infinita) · afijación proporcional y óptima · regresión: sumas S, β̂, r, COV, R², R² ajustado, error típico, CMR, CME, prueba t, prueba F, IC para βᵢ (todo con k = nº de parámetros).</p></div>
+<div class="card r"><h4>No viene (saberlo)</h4><p>Pasos de MV y de momentos · E(X) de cada distribución (suele darse en el enunciado) · fórmula del <b>error e</b> (hay que despejarla) · valores Z (90% → 1,645 · 95% → 1,96 · 99% → 2,576) · cómo leer tablas t y F · SCT = SCR + SCE y los gl · hipótesis de las pruebas · frases de interpretación.</p></div>
+</div>
+<h3 class="sec">Formato de referencia (examen del semestre anterior)</h3>
+<table>
+<tr><th>Pregunta</th><th>Contenido</th><th>Puntos</th></tr>
+<tr><td>P1</td><td>IC diferencia de proporciones + momentos (Poisson)</td><td>30</td></tr>
+<tr><td>P2</td><td>Afijación proporcional + explicar por qué estratificado y no MAS</td><td>30</td></tr>
+<tr><td>P3</td><td>RLM: ecuación, interpretar β, predicción</td><td>40</td></tr>
+</table>
+<div class="note"><strong>Condiciones:</strong> 100 minutos · 4 decimales · respuestas sin desarrollo no se revisan · sin celular.</div>
+<h3 class="sec">⚠️ Errores frecuentes a vigilar</h3>
+<div class="trap"><span>&#128683;</span><span><b>MV:</b> ln de un producto = suma de ln. La constante que <b>multiplica</b> a θ se queda al derivar; solo la que <b>suma</b> muere.</span></div>
+<div class="trap"><span>&#128683;</span><span><b>Lectura:</b> subrayar qué parámetro pide cada inciso antes de elegir la fórmula. Cociente de varianzas → se interpreta con el <b>1</b>; diferencias → con el <b>0</b>.</span></div>
+<div class="trap"><span>&#128683;</span><span><b>Aritmética:</b> en fracciones grandes, calcular numerador y denominador por separado y anotarlos.</span></div>
+<div class="trap"><span>&#128683;</span><span><b>Interpretar n:</b> n es cuántos hay que encuestar, no cuántos cumplen la característica.</span></div>
+<div class="trap"><span>&#128683;</span><span><b>Signos:</b> \((-a)^2\) es positivo; un coeficiente negativo se resta.</span></div>
+</div>
+
+<div id="ex-decide" class="subpage">
+<h1>Qué usar cuándo</h1>
+<p class="sub">Árbol de decisión de todo el temario</p>
+<h3 class="sec">1 · ¿Qué unidad es?</h3>
+<table>
+<tr><th>El enunciado trae…</th><th>Es…</th></tr>
+<tr><td>Una f(x) con un parámetro θ, λ, p y "determine el estimador"</td><td>Estimación: MV o momentos (el enunciado dice cuál)</td></tr>
+<tr><td>Dos grupos / dos poblaciones y "intervalo de confianza"</td><td>IC dos poblaciones</td></tr>
+<tr><td>"Tamaño de muestra", "error máximo", estratos con Nₕ</td><td>Muestreo</td></tr>
+<tr><td>Salida de Excel, sumatorias Σxy, "modelo", "regresión"</td><td>Regresión</td></tr>
+</table>
+<h3 class="sec">2 · IC de dos poblaciones</h3>
+<table>
+<tr><th>El inciso pide…</th><th>Usar</th></tr>
+<tr><td>Diferencia de proporciones (% o conteos de "sí")</td><td>Z con \(\hat p_1\hat q_1/n_1+\hat p_2\hat q_2/n_2\)</td></tr>
+<tr><td>Razón / cociente / igualdad de varianzas</td><td>F, con las S al cuadrado</td></tr>
+<tr><td>Diferencia de medias, σ conocidas</td><td>Z con σ</td></tr>
+<tr><td>Diferencia de medias, σ desconocidas, \(n_1+n_2\ge30\)</td><td>Z con S</td></tr>
+<tr><td>… \(n_1+n_2&lt;30\), varianzas iguales</td><td>t con \(S_p\) y \(n_1+n_2-2\) gl</td></tr>
+<tr><td>… \(n_1+n_2&lt;30\), varianzas distintas</td><td>t con ν de Welch</td></tr>
+</table>
+<h3 class="sec">3 · Muestreo</h3>
+<table>
+<tr><th>Pregunta</th><th>Fórmula</th></tr>
+<tr><td>n para estimar una media (dan σ)</td><td>Media: infinita si no dan N; finita si dan N</td></tr>
+<tr><td>n para estimar una proporción (dan p o %)</td><td>Proporción: infinita / finita</td></tr>
+<tr><td>n ya fijo, pide el error</td><td>Despejar e (pestaña Muestreo)</td></tr>
+<tr><td>Repartir n entre estratos (solo Nₕ)</td><td>Proporcional: \(n_h=n\,N_h/N\)</td></tr>
+<tr><td>Repartir n con Nₕ y Sₕ ("óptima", Neyman)</td><td>\(n_h=n\,N_hS_h/\sum N_iS_i\)</td></tr>
+</table>
+<div class="note"><strong>Redondeo:</strong> tamaño de muestra → siempre hacia arriba. Afijación → normal; los nₕ deben sumar n.</div>
+<h3 class="sec">4 · Regresión</h3>
+<p>Ver Certamen 3 → Cheat Sheet.</p>
+</div>
+
+<div id="ex-mv" class="subpage">
+<h1>Máxima verosimilitud — reforzado</h1>
+<p class="sub">Las cuatro reglas · Fuente: clases MV, pauta Certamen 1</p>
+<div class="sol">
+<div class="lbl">Regla 1 — producto de potencias con la misma base: se suman los exponentes</div>
+\[ \prod_{i=1}^n \theta=\theta^n \]
+\[ \prod e^{-\lambda x_i}=e^{-\lambda\sum x_i} \]
+\[ \prod x_i^{\theta+1}\ \text{se queda como producto (la base cambia)} \]
+<div class="lbl">Regla 2 — logaritmos</div>
+\[ \ln(ab)=\ln a+\ln b \]
+\[ \ln(a^k)=k\ln a \]
+\[ \ln(e^k)=k \]
+\[ \ln\Big(\prod x_i^{\theta+1}\Big)=(\theta+1)\sum\ln x_i \]
+<div class="lbl">Regla 3 — derivar respecto del parámetro</div>
+\[ (n\ln\theta)'=\frac{n}{\theta} \]
+\[ (\theta\cdot C)'=C \]
+\[ (C)'=0 \]
+\[ \big((\theta+1)\cdot C\big)'=C \]
+<div class="cmt">C = cualquier cosa sin θ (por ejemplo Σxᵢ o Σ ln xᵢ). La constante que multiplica a θ se queda; la que suma, muere.</div>
+<div class="lbl">Regla 4 — igualar a 0, despejar y poner sombrero</div>
+</div>
+<div class="card r" style="margin-bottom:8px"><h4>&#9888;&#65039; Trampas</h4><p>Escribir \(\prod x_i^{\theta+1}\) como \(\sum x_i^{\theta+1}\) o \(\ln(\sum x_i)\). Pensar que la derivada de \((\theta+1)\sum\ln x_i\) es 0 (es \(\sum\ln x_i\)). Exponente con \(x_i\) → \(\sum x_i\) (nunca \(n\cdot x\)).</p></div>
+<h3 class="sec">Ejemplo — Pareto (Certamen 1, P2a y P2c, pauta)</h3>
+<div class="card b"><h4>\(f(x)=\dfrac{\theta}{x^{\theta+1}},\ x\ge1\)</h4></div>
+<div class="sol">
+\[ L(\theta)=\prod\frac{\theta}{x_i^{\theta+1}}=\theta^n\cdot\Big(\prod x_i\Big)^{-(\theta+1)} \]
+\[ \ln L(\theta)=n\ln\theta-(\theta+1)\sum\ln x_i \]
+\[ \frac{d\ln L}{d\theta}=\frac{n}{\theta}-\sum\ln x_i=0 \]
+\[ \Rightarrow\ \hat\theta_{MV}=\frac{n}{\sum\ln X_i} \]
+<div class="lbl">Valor con x = 2, 3, 4, 5, 6, 7</div>
+\[ \sum\ln x_i=\ln(2\cdot3\cdot4\cdot5\cdot6\cdot7)=\ln(5040)=8{,}5252 \]
+\[ \hat\theta_{MV}=\frac{6}{8{,}5252}=0{,}7038 \]
+</div>
+<h3 class="sec">Ejemplo — Exponencial</h3>
+<div class="sol">
+\[ f(x)=\lambda e^{-\lambda x}\ \Rightarrow\ L=\lambda^n e^{-\lambda\sum x_i} \]
+\[ \ln L=n\ln\lambda-\lambda\sum x_i \]
+\[ \frac{n}{\lambda}-\sum x_i=0\ \Rightarrow\ \hat\lambda=\frac{n}{\sum x_i}=\frac1{\bar X} \]
+</div>
+<h3 class="sec">Momentos (recordatorio)</h3>
+<div class="sol">
+\[ E(X)=\bar X \ \Rightarrow\ \text{despejar el parámetro} \]
+\[ \text{Ej.: }\frac{\theta}{\theta-1}=\bar X\Rightarrow\hat\theta_{MM}=\frac{\bar X}{\bar X-1} \]
+\[ \text{Poisson: }E(X)=\lambda\Rightarrow\hat\lambda=\bar X \]
+</div>
+<div class="note"><strong>Pasos con puntaje (pauta C1):</strong> plantear L(θ) · aplicar ln · derivar e igualar a 0 · despejar con sombrero. En momentos: igualar E(X) con X̄ · desarrollo algebraico · estimador.</div>
+</div>
+
+<div id="ex-ic" class="subpage">
+<h1>IC de dos poblaciones — leer bien</h1>
+<p class="sub">Protocolo por inciso · Fuente: formulario del examen, pautas Certamen 2 y examen anterior</p>
+<div class="step"><div class="sn">1</div><div class="sb"><strong>Subrayar qué pide el inciso</strong><p>"razón / cociente de varianzas" · "diferencia de medias" · "diferencia de proporciones". Cada inciso pide uno solo.</p></div></div>
+<div class="step"><div class="sn">2</div><div class="sb"><strong>Anotar los datos con nombre</strong><p>n₁, n₂, x̄, s, p̂. Si dan s, elevar al cuadrado para varianzas.</p></div></div>
+<div class="step"><div class="sn">3</div><div class="sb"><strong>Elegir el caso</strong><p>"Dado su hallazgo en a)": si el cociente no contiene el 1 → varianzas distintas → t con ν de Welch.</p></div></div>
+<div class="step"><div class="sn">4</div><div class="sb"><strong>Interpretar contra el valor correcto</strong><p>Diferencias → ¿contiene el <b>0</b>? Cociente → ¿contiene el <b>1</b>? Dirección por el signo del intervalo.</p></div></div>
+<h3 class="sec">Ejemplo — Certamen 2, P1 (fondos A y B)</h3>
+<div class="card b"><h4>Fondo A: n = 16, x̄ = 12,5%, s = 4,2% · Fondo B: n = 13, x̄ = 8,3%, s = 1,5%</h4></div>
+<div class="sol">
+<div class="lbl">a) Cociente de varianzas (95%)</div>
+\[ \frac{s_A^2}{s_B^2}=\frac{17{,}64}{2{,}25}=7{,}84 \]
+\[ \Big(7{,}84\cdot\frac1{3{,}18}\ ;\ 7{,}84\cdot2{,}96\Big)=(2{,}465\ ;\ 23{,}206) \]
+<div class="cmt">El 1 no está en el intervalo → las varianzas poblacionales son distintas (inferior divide por F(15;12); superior multiplica por F(12;15)).</div>
+<div class="lbl">b) Diferencia de medias con varianzas distintas</div>
+\[ \bar x_A-\bar x_B=4{,}2 \]
+\[ \sqrt{\tfrac{17{,}64}{16}+\tfrac{2{,}25}{13}}=1{,}1294 \]
+</div>
+<div class="card a" style="margin-bottom:8px"><h4>⚠️ Grados de libertad en b)</h4><p>La pauta del Certamen 2 usó t con 27 gl (n₁ + n₂ − 2) y obtuvo [1,8847 ; 6,5153]. El formulario del examen indica ν de Welch para varianzas distintas: \(\nu=19{,}48\to19\), \(t_{(19;0,975)}=2{,}0930\), IC = 4,2 ± 2,3638 = [1,8362 ; 6,5638]. En el examen, usar ν como indica el formulario.</p></div>
+<h3 class="sec">Ejemplo — examen anterior, diferencia de proporciones</h3>
+<div class="sol">
+\[ \hat p_1=\tfrac{120}{400}=0{,}3 \]
+\[ \hat p_2=\tfrac{100}{500}=0{,}2 \]
+\[ 0{,}1\pm1{,}96\sqrt{\tfrac{0{,}3\cdot0{,}7}{400}+\tfrac{0{,}2\cdot0{,}8}{500}} \]
+\[ =(0{,}04302\ ;\ 0{,}15698) \]
+<div class="cmt">Con un 95% de confianza, la diferencia de proporciones está entre 0,04302 y 0,15698; el 0 no está y el intervalo es positivo → la proporción del grupo 1 es mayor.</div>
+</div>
+</div>
+
+<div id="ex-muestra" class="subpage">
+<h1>Muestreo — n, error y teoría</h1>
+<p class="sub">Fuente: formulario del examen, pautas Certamen 2 y examen anterior</p>
+<h3 class="sec">Tamaño de muestra sin errores de cuenta</h3>
+<div class="step"><div class="sn">1</div><div class="sb"><strong>Numerador aparte</strong><p>Anotarlo con su resultado.</p></div></div>
+<div class="step"><div class="sn">2</div><div class="sb"><strong>Denominador aparte, término por término</strong><p>\(e^2(N-1)\) y \(Z^2pq\) por separado, luego sumar.</p></div></div>
+<div class="step"><div class="sn">3</div><div class="sb"><strong>Dividir y redondear hacia arriba</strong><p>Interpretar: "Se deben encuestar n [unidades]".</p></div></div>
+<div class="sol">
+<div class="lbl">Certamen 2, P2a (pauta): N = 25.000, p = 0,2, e = 0,03, 95%</div>
+\[ \text{num}=25000\cdot1{,}96^2\cdot0{,}2\cdot0{,}8=15366{,}4 \]
+\[ \text{den}=0{,}03^2\cdot24999+1{,}96^2\cdot0{,}16 \]
+\[ =22{,}4991+0{,}6147=23{,}1138 \]
+\[ n\ge\frac{15366{,}4}{23{,}1138}=664{,}81\to665 \]
+<div class="cmt">Se deben encuestar 665 usuarios (no son "665 usuarios dispuestos": n es el tamaño de la muestra).</div>
+</div>
+<h3 class="sec">Despejar el error e (no viene en el formulario del examen)</h3>
+<div class="sol">
+<div class="lbl">Proporción</div>
+\[ \text{infinita: } e=Z\sqrt{\frac{pq}{n}} \]
+\[ \text{finita: } e=Z\sqrt{\frac{pq}{n}\cdot\frac{N-n}{N-1}} \]
+<div class="lbl">Media</div>
+\[ \text{infinita: } e=\frac{Z\sigma}{\sqrt n} \]
+\[ \text{finita: } e=\frac{Z\sigma}{\sqrt n}\sqrt{\frac{N-n}{N-1}} \]
+<div class="cmt">Salen de despejar e en las fórmulas de n del formulario. Con N dado → finita.</div>
+<div class="lbl">Certamen 2, P2b (pauta): n = 400, N = 25.000, p = 0,2, 95%</div>
+\[ e=1{,}96\sqrt{\frac{0{,}16}{400}\cdot\frac{24600}{24999}} \]
+\[ =1{,}96\cdot0{,}01984=0{,}0389\ (3{,}89\%) \]
+</div>
+<h3 class="sec">Afijación</h3>
+<div class="sol">
+\[ \text{proporcional: } n_h=n\cdot\frac{N_h}{N} \]
+\[ \text{óptima (Neyman): } n_h=n\cdot\frac{N_hS_h}{\sum N_iS_i} \]
+</div>
+<h3 class="sec">Teoría: ¿por qué estratificado y no MAS?</h3>
+<div class="card g"><h4>Respuesta modelo (criterios de la pauta del examen anterior)</h4><p>Cuando la población es heterogénea y tiene segmentos bien definidos, el muestreo estratificado la divide en estratos homogéneos por dentro y toma muestra de cada uno. Así asegura que todos los grupos queden representados, reduce el error de muestreo y mejora la precisión de las estimaciones, además de permitir comparar los segmentos. Con un MAS, al elegir completamente al azar, algunos grupos podrían quedar sub- o sobrerrepresentados.</p></div>
+<div class="note"><strong>Puntaje (pauta):</strong> 10 pts si menciona heterogeneidad, estratos homogéneos por dentro, representación de subgrupos y mayor precisión / menor error frente al MAS.</div>
+</div>
+
+<div id="ex-last" class="subpage">
+<h1>&#9733; Última lectura — Examen</h1>
+<div class="banner gold"><div class="bl">Kit (releer justo antes de entrar)</div><p>Sombrero en estimadores y en ŷ · 4 decimales · interpretar todo con contexto y unidades · subrayar qué pide cada inciso · numerador y denominador por separado · releer cada número al copiarlo · valor-p &lt; 0,05 → se rechaza H₀.</p></div>
+<h3 class="sec">Estimación</h3>
+<div class="sol">
+\[ \text{MV: } L=\prod f(x_i)\to\ln L\to\frac{d}{d\theta}=0\to\hat\theta \]
+\[ \ln\prod x_i=\sum\ln x_i \]
+\[ (\theta\cdot C)'=C \]
+\[ \text{Momentos: } E(X)=\bar X\to\hat\theta \]
+</div>
+<h3 class="sec">IC dos poblaciones</h3>
+<div class="sol">
+\[ Z:\ 90\%\to1{,}645\quad95\%\to1{,}96\quad99\%\to2{,}576 \]
+\[ \text{diferencia: ¿0?} \]
+\[ \text{cociente: ¿1?} \]
+\[ \text{cociente: } S^2\ \text{(al cuadrado)} \]
+\[ \text{inferior: divide por }F_{(n_1-1;\,n_2-1)} \]
+\[ \text{superior: multiplica por }F_{(n_2-1;\,n_1-1)} \]
+\[ \nu\ \text{al entero más cercano} \]
+</div>
+<h3 class="sec">Muestreo</h3>
+<div class="sol">
+\[ \text{dan }N\to\text{finita} \]
+\[ n\ \text{siempre hacia arriba} \]
+\[ e=Z\sqrt{\tfrac{pq}{n}\cdot\tfrac{N-n}{N-1}} \]
+\[ \text{proporcional: }n\,N_h/N \]
+\[ \text{óptima: }n\,N_hS_h/\textstyle\sum N_iS_i \]
+</div>
+<h3 class="sec">Regresión</h3>
+<div class="sol">
+\[ gl:\ p\ |\ n-p-1\ |\ n-1 \]
+\[ SCT=SCR+SCE \]
+\[ F=\tfrac{CMR}{CME} \]
+\[ t=\tfrac{\hat\beta}{EE} \]
+\[ IC=\hat\beta\pm t\cdot EE \]
+</div>
+<div class="note"><strong>Si una fórmula no aparece en la cabeza:</strong> buscarla en el formulario por el nombre del parámetro y escribir primero qué se pide, qué datos hay y qué caso es; el planteo correcto ya suma puntos.</div>
+</div>
+</div>
+
+<!-- ================= HERRAMIENTAS ================= -->
+<div id="tl" class="cert">
+<nav class="subnav">
+  <button class="tab active" onclick="showSub('tl','tl-calc')">&#129518; Calculadora de notas</button>
+  <button class="tab" onclick="showSub('tl','tl-fc')">&#127183; Flashcards</button>
+</nav>
+
+<div id="tl-calc" class="subpage active">
+<h1>&#129518; Calculadora de notas</h1>
+<p class="sub">Notas guardadas solo en este navegador · casilla vacía = pendiente · coma o punto</p>
+<div class="card a" style="margin-bottom:14px"><h4>⧉ Supuesto sobre las ponderaciones</h4><p>La calendarización da Certamen 1, 2 y 3 = 28% c/u, Controles = 16% (4 controles, se elimina la peor) y Examen = 30%. Eso suma 130%. Aquí se asume que certámenes + controles forman la nota de presentación (70%) y el examen el 30%: pesos efectivos C1/C2/C3 = 19,6% c/u · Controles = 11,2% · Examen = 30%. Confirmar con la profesora. Aprobación: final ≥ 3,95 (se redondea a 4,0) y examen ≥ 3,0.</p></div>
+<div class="calc-grid">
+<label>Certamen 1<input class="gin" id="g-c1" inputmode="decimal"></label>
+<label>Certamen 2<input class="gin" id="g-c2" inputmode="decimal"></label>
+<label>Certamen 3<input class="gin" id="g-c3" inputmode="decimal"></label>
+<label>Control 1<input class="gin" id="g-k1" inputmode="decimal"></label>
+<label>Control 2<input class="gin" id="g-k2" inputmode="decimal"></label>
+<label>Control 3<input class="gin" id="g-k3" inputmode="decimal"></label>
+<label>Control 4<input class="gin" id="g-k4" inputmode="decimal"></label>
+<label>Examen<input class="gin" id="g-ex" inputmode="decimal"></label>
+</div>
+<div class="chips" id="chips">
+<span class="chiplbl">Meta:</span>
+<button class="chip" data-t="3.95">3,95</button><button class="chip" data-t="5.0">5,0</button><button class="chip" data-t="5.45">5,45</button><button class="chip" data-t="6.0">6,0</button>
+<input class="gin small" id="g-target" placeholder="otra" inputmode="decimal">
+</div>
+<div id="calc-out" class="calc-out"></div>
+<div id="calc-scen"></div>
+<button class="chip" id="calc-reset" style="margin-top:14px">Borrar notas</button>
+</div>
+
+<div id="tl-fc" class="subpage">
+<h1>&#127183; Flashcards</h1>
+<p class="sub">Solo materia del curso · producir la respuesta antes de dar vuelta · marcas guardadas en este navegador</p>
+<div class="fc-bar">
+<select id="fc-unit"><option value="all">Todas las unidades</option><option value="est">Estimación</option><option value="ic">IC dos poblaciones</option><option value="mue">Muestreo</option><option value="reg">Regresión</option></select>
+<button class="chip" id="fc-shuf">Barajar</button>
+<label class="fc-only"><input type="checkbox" id="fc-again"> Solo "Otra vez"</label>
+</div>
+<div class="fc-count" id="fc-count"></div>
+<div class="fc-card" id="fc-card" tabindex="0"><div class="fc-face" id="fc-face"></div><div class="fc-hint">Clic o Espacio para dar vuelta</div></div>
+<div class="fc-btns">
+<button class="chip again" id="fc-no">1 · Otra vez</button>
+<button class="chip got" id="fc-yes">2 · La sé</button>
+<button class="chip" id="fc-next">→ Siguiente</button>
+</div>
+<button class="chip" id="fc-reset" style="margin-top:12px">Borrar marcas</button>
+</div>
+</div>
+
 <script>
-function showCert(cert){
-  document.querySelectorAll('.cert').forEach(c=>c.classList.remove('active'));
-  document.querySelectorAll('.topnav .ttab').forEach(t=>t.classList.remove('active'));
-  document.getElementById(cert).classList.add('active');
-  event.target.classList.add('active');
-  window.scrollTo(0,0);
+
+/* ---------- storage helpers ---------- */
+function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+/* ---------- grade calculator ---------- */
+var CALC_IDS=['c1','c2','c3','k1','k2','k3','k4','ex'];
+var W={c1:196,c2:196,c3:196,ctl:112,ex:300}; /* permil */
+var NAMES={c1:'Certamen 1',c2:'Certamen 2',c3:'Certamen 3',ctl:'Promedio controles',ex:'Examen'};
+var calcTarget=lsGet('me_calc_target',39.5);
+function parseG(s){if(s==null)return null;s=String(s).trim().replace(',','.');if(s==='')return null;var x=parseFloat(s);if(isNaN(x)||x<1||x>7)return NaN;return Math.round(x*10);}
+function fmt(t,d){return (t/10).toFixed(d===undefined?1:d).replace('.',',');}
+function fmtx(x,d){return x.toFixed(d).replace('.',',');}
+function readCalc(){var g={},bad=false;CALC_IDS.forEach(function(id){var v=parseG(document.getElementById('g-'+id).value);if(v!==v){bad=true;v=null;}g[id]=v;});return {g:g,bad:bad};}
+/* component values in tenths (controls may be fractional = avg best 3) */
+function components(g){
+  var c={c1:g.c1,c2:g.c2,c3:g.c3,ex:g.ex};
+  var ks=['k1','k2','k3','k4'].map(function(k){return g[k];}).filter(function(v){return v!==null;});
+  if(ks.length>=3){ks.sort(function(a,b){return b-a;});c.ctl=(ks[0]+ks[1]+ks[2])/3;c.ctlNote=(ks.length===3?'(3 controles ingresados: se usan esos 3)':'(mejores 3 de 4)');}
+  else c.ctl=null;
+  return c;
 }
-function showSub(cert,id){
+function finalOf(c){var s=0;['c1','c2','c3','ctl','ex'].forEach(function(k){s+=c[k]*W[k];});return s/1000;} /* tenths */
+function renderCalc(){
+  var r=readCalc(),g=r.g;lsSet('me_calc',CALC_IDS.map(function(id){return document.getElementById('g-'+id).value;}));
+  var c=components(g),keys=['c1','c2','c3','ctl','ex'];
+  var pend=keys.filter(function(k){return c[k]===null;}),dec=keys.filter(function(k){return c[k]!==null;});
+  var decW=dec.reduce(function(s,k){return s+W[k];},0),decS=dec.reduce(function(s,k){return s+c[k]*W[k];},0);
+  var T=calcTarget,out='';
+  document.querySelectorAll('#chips .chip').forEach(function(b){b.classList.toggle('on',Math.round(parseFloat(b.dataset.t)*10)===Math.round(T));});
+  if(r.bad)out+='<div class="trap"><span>&#128683;</span><span>Hay una nota fuera de rango (1,0 a 7,0); se ignora.</span></div>';
+  out+='<table><tr><th>Indicador</th><th>Valor</th></tr>';
+  out+='<tr><td>% decidido / pendiente</td><td>'+fmtx(decW/10,1)+'% / '+fmtx((1000-decW)/10,1)+'%</td></tr>';
+  if(c.ctl!==null)out+='<tr><td>Promedio controles '+c.ctlNote+'</td><td>'+fmtx(c.ctl/10,2)+'</td></tr>';
+  if(decW>0){out+='<tr><td>Promedio ponderado de lo rendido</td><td>'+fmtx(decS/decW/10,2)+'</td></tr>';
+    out+='<tr><td>Puntos asegurados de la nota final</td><td>'+fmtx(decS/1000/10,2)+'</td></tr>';}
+  out+='<tr><td>Meta</td><td>'+fmtx(T/10,2)+'</td></tr>';
+  if(pend.length===0){
+    var f=finalOf(c),fr=Math.round(f)/10,ok=(f>=39.5-1e-9)&&c.ex>=30;
+    out+='<tr><td>Nota final (bruta → redondeada)</td><td>'+fmtx(f/10,2)+' → '+fmtx(fr,1)+'</td></tr>';
+    out+='<tr><td>Resultado</td><td><b style="color:'+(ok?'var(--green)':'var(--red)')+'">'+(ok?'APRUEBA':'REPRUEBA')+(c.ex<30?' (examen bajo 3,0)':'')+'</b></td></tr></table>';
+    document.getElementById('calc-out').innerHTML=out;document.getElementById('calc-scen').innerHTML='';return;}
+  /* minimum even split (exam floor 3,0) */
+  var gmin=null;for(var t=10;t<=70;t++){var cc=Object.assign({},c);pend.forEach(function(k){cc[k]=(k==='ex')?Math.max(t,30):t;});if(finalOf(cc)>=T-1e-9){gmin=t;break;}}
+  var floorNote='';if(gmin!==null&&pend.indexOf('ex')>=0&&gmin<30){gmin=30;floorNote=' (lo fija el mínimo de 3,0 en el examen)';}
+  out+='<tr><td>Pendiente: '+pend.map(function(k){return NAMES[k];}).join(', ')+'</td><td>'+(gmin===null?'<b style="color:var(--red)">No alcanza la meta ni con 7,0</b>':'Mínimo parejo: <b>'+fmt(gmin)+'</b>'+floorNote)+'</td></tr></table>';
+  document.getElementById('calc-out').innerHTML=out;
+  document.getElementById('calc-scen').innerHTML=scenarios(c,pend,T);
+}
+function scenarios(c,pend,T){
+  if(pend.length<2)return '';
+  if(pend.length>3)return '<p class="sub">Escenarios: se muestran cuando quedan 3 evaluaciones o menos pendientes.</p>';
+  var grid=[];for(var t=30;t<=69;t++)grid.push(t);
+  var rows=[];
+  function rec(i,cur){if(i===pend.length){rows.push(cur.slice());return;}grid.forEach(function(v){cur.push(v);rec(i+1,cur);cur.pop();});}
+  rec(0,[]);
+  function fin(row){var cc=Object.assign({},c);pend.forEach(function(k,i){cc[k]=row[i];});return finalOf(cc);}
+  var ok=rows.filter(function(row){if(fin(row)<T-1e-9)return false;for(var i=0;i<row.length;i++){if(row[i]>30){var r2=row.slice();r2[i]-=1;if(fin(r2)>=T-1e-9)return false;}}return true;});
+  function cnt(row,lo,hi){return row.filter(function(v){return v>=lo&&v<=hi;}).length;}
+  var strict=ok.filter(function(row){return cnt(row,30,39)<=1&&cnt(row,60,69)<=1;});
+  var note='';if(strict.length===0&&ok.length>0){strict=ok;note='<p class="sub">Sin filas con a lo más una nota en los 3 y una en los 6: se relajó la regla.</p>';}
+  if(strict.length===0)return '<p class="sub">Ninguna combinación entre 3,0 y 6,9 alcanza la meta.</p>';
+  strict.sort(function(a,b){var ea=cnt(a,30,39)+cnt(a,60,69),eb=cnt(b,30,39)+cnt(b,60,69);return ea-eb||(a.join()<b.join()?-1:1);});
+  var core=strict.filter(function(r){return cnt(r,30,39)+cnt(r,60,69)===0;}),lean=strict.filter(function(r){return cnt(r,30,39)+cnt(r,60,69)>0;});
+  function spread(arr,n){if(arr.length<=n)return arr;var o=[];for(var i=0;i<n;i++)o.push(arr[Math.floor(i*(arr.length-1)/(n-1||1))]);return o;}
+  var pick=spread(core,Math.min(9,core.length)).concat(spread(lean,Math.min(12-Math.min(9,core.length),lean.length)));
+  var h='<h3 class="sec">Escenarios "justo lo necesario"</h3>'+note+'<table><tr>'+pend.map(function(k){return '<th>'+NAMES[k]+'</th>';}).join('')+'<th>Final</th></tr>';
+  pick.forEach(function(row){h+='<tr>'+row.map(function(v){return '<td>'+fmt(v)+'</td>';}).join('')+'<td>'+fmtx(fin(row)/10,2)+'</td></tr>';});
+  return h+'</table><p class="sub">Bajar cualquier nota de una fila en 0,1 deja la meta sin cumplir.</p>';
+}
+function initCalc(){
+  var saved=lsGet('me_calc',null);if(saved)CALC_IDS.forEach(function(id,i){if(saved[i]!=null)document.getElementById('g-'+id).value=saved[i];});
+  CALC_IDS.forEach(function(id){document.getElementById('g-'+id).addEventListener('input',renderCalc);});
+  document.querySelectorAll('#chips .chip').forEach(function(b){b.addEventListener('click',function(){calcTarget=Math.round(parseFloat(b.dataset.t)*100)/10;document.getElementById('g-target').value='';lsSet('me_calc_target',calcTarget);renderCalc();});});
+  document.getElementById('g-target').addEventListener('input',function(){var v=String(this.value).replace(',','.');var x=parseFloat(v);if(!isNaN(x)&&x>=1&&x<=7){calcTarget=Math.round(x*100)/10;lsSet('me_calc_target',calcTarget);renderCalc();}});
+  document.getElementById('calc-reset').addEventListener('click',function(){CALC_IDS.forEach(function(id){document.getElementById('g-'+id).value='';});renderCalc();});
+  renderCalc();
+}
+
+/* ---------- flashcards ---------- */
+var CARDS=[
+{u:'est',q:'Máxima verosimilitud: ¿cuáles son los 4 pasos?',a:'1) \\(L(\\theta)=\\prod f(x_i)\\) · 2) aplicar ln · 3) derivar respecto del parámetro e igualar a 0 · 4) despejar y poner sombrero (\\(\\hat\\theta\\)).'},
+{u:'est',q:'¿Cuánto es \\(\\ln\\big(\\prod x_i^{\\theta+1}\\big)\\)?',a:'\\((\\theta+1)\\sum\\ln x_i\\). El ln de un producto es la suma de los ln.'},
+{u:'est',q:'Derivada respecto de θ de \\((\\theta+1)\\sum\\ln x_i\\)',a:'\\(\\sum\\ln x_i\\). La constante que multiplica a θ se queda; solo la que suma muere.'},
+{u:'est',q:'¿Cómo se junta \\(\\prod e^{-\\lambda x_i}\\)?',a:'\\(e^{-\\lambda\\sum x_i}\\): misma base, se suman los exponentes (nunca \\(n\\cdot x\\)).'},
+{u:'est',q:'Estimador MV de θ para \\(f(x)=\\theta/x^{\\theta+1},\\ x\\ge1\\)',a:'\\(\\hat\\theta_{MV}=\\dfrac{n}{\\sum\\ln X_i}\\)'},
+{u:'est',q:'Estimador MV de λ para \\(f(x)=\\lambda e^{-\\lambda x}\\)',a:'\\(\\hat\\lambda=\\dfrac{n}{\\sum x_i}=\\dfrac{1}{\\bar X}\\)'},
+{u:'est',q:'Método de los momentos: ¿qué se iguala?',a:'El primer momento poblacional con el muestral: \\(E(X)=\\bar X\\), y se despeja el parámetro.'},
+{u:'est',q:'Momentos con \\(E(X)=\\dfrac{\\theta}{\\theta-1}\\)',a:'\\(\\hat\\theta_{MM}=\\dfrac{\\bar X}{\\bar X-1}\\)'},
+{u:'est',q:'Momentos para Poisson(λ)',a:'\\(E(X)=\\lambda\\Rightarrow\\hat\\lambda=\\bar X\\)'},
+{u:'est',q:'E(X) y V(X) de una variable discreta',a:'\\(E(X)=\\sum x\\,P(X=x)\\) · \\(V(X)=E(X^2)-(E(X))^2\\)'},
+{u:'est',q:'\\(E(aX+b)\\) y \\(V(aX+b)\\)',a:'\\(aE(X)+b\\) · \\(a^2V(X)\\) (el \\(+b\\) desaparece en la varianza).'},
+{u:'ic',q:'Diferencia de medias: nombra los 4 casos y su distribución',a:'σ conocidas → Z · σ desconocidas y \\(n_1+n_2\\ge30\\) → Z con S · desconocidas, iguales y \\(&lt;30\\) → t con \\(S_p\\) (\\(n_1+n_2-2\\) gl) · desconocidas, distintas y \\(&lt;30\\) → t con ν (Welch).'},
+{u:'ic',q:'Fórmula de \\(S_p\\)',a:'\\(S_p=\\sqrt{\\dfrac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}}\\)'},
+{u:'ic',q:'¿Cómo se redondea ν de Welch?',a:'Al entero más cercano.'},
+{u:'ic',q:'Límites del IC para \\(\\sigma_1^2/\\sigma_2^2\\)',a:'Inferior: \\(\\dfrac{S_1^2}{S_2^2}\\cdot\\dfrac{1}{F_{(1-\\alpha/2;\\,n_1-1;\\,n_2-1)}}\\) · Superior: \\(\\dfrac{S_1^2}{S_2^2}\\cdot F_{(1-\\alpha/2;\\,n_2-1;\\,n_1-1)}\\). Las S van al cuadrado.'},
+{u:'ic',q:'¿Contra qué valor se interpreta cada IC?',a:'Diferencia (medias o proporciones) → ¿contiene el 0? · Cociente de varianzas → ¿contiene el 1? Si no lo contiene, hay diferencia; la dirección la da el signo.'},
+{u:'ic',q:'IC para \\(p_1-p_2\\)',a:'\\(\\hat p_1-\\hat p_2\\pm Z_{1-\\alpha/2}\\sqrt{\\dfrac{\\hat p_1(1-\\hat p_1)}{n_1}+\\dfrac{\\hat p_2(1-\\hat p_2)}{n_2}}\\)'},
+{u:'ic',q:'Z para 90%, 95% y 99%',a:'1,645 · 1,96 · 2,576'},
+{u:'ic',q:'"Dado su hallazgo en a)" el cociente no contiene el 1. ¿Qué IC de medias se usa?',a:'Varianzas distintas → t con ν de Welch (si \\(n_1+n_2&lt;30\\)).'},
+{u:'mue',q:'¿Cuándo se usa la fórmula finita?',a:'Cuando el enunciado da N (tamaño de la población). Si no lo da → infinita.'},
+{u:'mue',q:'n para una proporción (infinita y finita)',a:'\\(n\\ge\\dfrac{Z^2pq}{e^2}\\) · \\(n\\ge\\dfrac{Z^2pqN}{e^2(N-1)+Z^2pq}\\)'},
+{u:'mue',q:'n para una media (infinita y finita)',a:'\\(n\\ge\\Big(\\dfrac{Z\\sigma}{e}\\Big)^2\\) · \\(n\\ge\\dfrac{N(Z\\sigma/e)^2}{N+(Z\\sigma/e)^2-1}\\)'},
+{u:'mue',q:'Redondeo de n y de la afijación',a:'Tamaño de muestra → siempre hacia arriba · afijación → normal (los \\(n_h\\) deben sumar n).'},
+{u:'mue',q:'Error e de una proporción con población finita',a:'\\(e=Z\\sqrt{\\dfrac{pq}{n}\\cdot\\dfrac{N-n}{N-1}}\\) (infinita: sin el segundo factor). No viene en el formulario del examen.'},
+{u:'mue',q:'Error e de una media con población finita',a:'\\(e=\\dfrac{Z\\sigma}{\\sqrt n}\\sqrt{\\dfrac{N-n}{N-1}}\\) (infinita: \\(Z\\sigma/\\sqrt n\\)).'},
+{u:'mue',q:'Afijación proporcional',a:'\\(n_h=n\\cdot\\dfrac{N_h}{N}\\)'},
+{u:'mue',q:'Afijación óptima (Neyman)',a:'\\(n_h=n\\cdot\\dfrac{N_hS_h}{\\sum N_iS_i}\\)'},
+{u:'mue',q:'¿Cómo se interpreta el n calculado?',a:'Es cuántas unidades hay que encuestar para lograr el error y la confianza pedidos (no cuántas cumplen la característica).'},
+{u:'mue',q:'¿Por qué estratificado y no MAS? (4 ideas)',a:'Población heterogénea con segmentos · estratos homogéneos por dentro · asegura representación de todos los grupos · reduce el error y mejora la precisión (con MAS algunos grupos pueden quedar sub- o sobrerrepresentados).'},
+{u:'reg',q:'\\(\\hat\\beta_1\\) y \\(\\hat\\beta_0\\) desde sumatorias',a:'\\(\\hat\\beta_1=\\dfrac{S_{XY}}{S_{XX}}\\) · \\(\\hat\\beta_0=\\bar y-\\hat\\beta_1\\bar x\\)'},
+{u:'reg',q:'\\(S_{XX}\\) y \\(S_{XY}\\)',a:'\\(S_{XX}=\\sum x_i^2-n\\bar x^2\\) · \\(S_{XY}=\\sum x_iy_i-n\\bar x\\bar y\\)'},
+{u:'reg',q:'r y su relación con R²',a:'\\(r=\\dfrac{S_{XY}}{\\sqrt{S_{XX}S_{YY}}}\\) · \\(R^2=r^2\\) solo en regresión simple.'},
+{u:'reg',q:'Grados de libertad de la ANOVA (3 filas)',a:'Regresión = nº de X · Error = n − nº de X − 1 · Total = n − 1 (reg + error = total).'},
+{u:'reg',q:'Relación entre las sumas de cuadrados',a:'SCT = SCR + SCE'},
+{u:'reg',q:'CM y estadístico F',a:'CM = SC / gl (solo Regresión y Error) · \\(F=CMR/CME\\), en la fila Regresión.'},
+{u:'reg',q:'Error típico (RSE) a partir de la ANOVA',a:'\\(\\sqrt{CME}=\\sqrt{SCE/(n-k)}\\), k = nº de parámetros.'},
+{u:'reg',q:'t de un coeficiente y EE despejado',a:'\\(t=\\hat\\beta/EE\\) · \\(EE=\\hat\\beta/t\\) (siempre positivo).'},
+{u:'reg',q:'IC para \\(\\beta_i\\)',a:'\\(\\hat\\beta_i\\pm t_{(n-k;\\,1-\\alpha/2)}\\cdot EE\\), con gl = gl del error.'},
+{u:'reg',q:'Hipótesis de la prueba F',a:'\\(H_0:\\beta_1=\\dots=\\beta_p=0\\) (sin \\(\\beta_0\\)) · \\(H_1:\\) al menos un \\(\\beta_i\\ne0\\).'},
+{u:'reg',q:'Hipótesis de la prueba t',a:'Por cada variable: \\(H_0:\\beta_i=0\\) · \\(H_1:\\beta_i\\ne0\\).'},
+{u:'reg',q:'Regla del valor-p',a:'Valor-p &lt; α (0,05 salvo otro dato) → se rechaza \\(H_0\\) → el modelo / la variable SÍ es significativo.'},
+{u:'reg',q:'R² ajustado: fórmula y cuándo usarlo',a:'\\(1-(1-R^2)\\dfrac{n-1}{n-p-1}\\) (p = nº de X). Para evaluar la calidad en regresión múltiple.'},
+{u:'reg',q:'Frase para interpretar un β en regresión múltiple',a:'"Por cada [1 unidad de X] adicional, [Y] aumenta/disminuye en |β̂| [unidades de Y], manteniendo constantes las demás variables."'},
+{u:'reg',q:'Frase para interpretar R²',a:'"El [R²·100]% de la variabilidad de [Y] es explicada por [X] a través del modelo; el resto se debe a otros factores."'},
+{u:'reg',q:'Frase para interpretar el error típico (RSE)',a:'"Las estimaciones del modelo se desvían en promedio [RSE] [unidades de Y] respecto a los valores reales de [Y]."'},
+{u:'reg',q:'Frase para interpretar el IC de un β',a:'"Con un 95% de confianza, por cada [1 unidad de X] adicional, [Y] aumenta/disminuye entre [LI] y [LS] [unidades], manteniendo constantes las demás." Si contiene el 0 → no significativa.'},
+{u:'reg',q:'¿El Modelo 2 es más adecuado? Los 2 argumentos',a:'1) Todas sus variables son significativas (valor-p &lt; 0,05) · 2) Su R² ajustado es mayor.'},
+{u:'reg',q:'¿Qué es k en el formulario de regresión?',a:'Número de parámetros del modelo (las X más el intercepto). En simple, k = 2. gl error = n − k.'},
+{u:'reg',q:'Frase para interpretar r',a:'"Existe una relación lineal [positiva/negativa] y [fuerte/moderada/débil] (r = valor) entre [X] y [Y]."'}
+];
+var fcMarks=lsGet('me_fc',{}),fcQueue=[],fcPos=0,fcFlip=false;
+function fcBuild(){var u=document.getElementById('fc-unit').value,only=document.getElementById('fc-again').checked;
+  fcQueue=[];CARDS.forEach(function(c,i){if((u==='all'||c.u===u)&&(!only||fcMarks[i]==='a'))fcQueue.push(i);});fcPos=0;fcFlip=false;fcShow();}
+function fcShuffle(){for(var i=fcQueue.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=fcQueue[i];fcQueue[i]=fcQueue[j];fcQueue[j]=t;}fcPos=0;fcFlip=false;fcShow();}
+function fcShow(){var face=document.getElementById('fc-face'),cnt=document.getElementById('fc-count');
+  var got=Object.keys(fcMarks).filter(function(k){return fcMarks[k]==='g';}).length,ag=Object.keys(fcMarks).filter(function(k){return fcMarks[k]==='a';}).length;
+  if(!fcQueue.length){face.innerHTML='<p>No hay tarjetas con este filtro.</p>';cnt.textContent='La sé: '+got+' · Otra vez: '+ag;return;}
+  if(fcPos>=fcQueue.length)fcPos=0;var c=CARDS[fcQueue[fcPos]];
+  face.innerHTML=fcFlip?'<div class="fc-lbl">Respuesta</div><div>'+c.a+'</div>':'<div class="fc-lbl">'+({est:'Estimación',ic:'IC dos poblaciones',mue:'Muestreo',reg:'Regresión'})[c.u]+'</div><div class="fc-q">'+c.q+'</div>';
+  document.getElementById('fc-card').classList.toggle('flipped',fcFlip);
+  cnt.textContent='Tarjeta '+(fcPos+1)+' de '+fcQueue.length+' · La sé: '+got+' · Otra vez: '+ag;
+  if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetPromise([face]).catch(function(){});}}
+function fcMark(m){if(!fcQueue.length)return;var idx=fcQueue[fcPos];fcMarks[idx]=m;lsSet('me_fc',fcMarks);
+  if(m==='a'){var re=fcQueue.splice(fcPos,1)[0];fcQueue.splice(Math.min(fcPos+3,fcQueue.length),0,re);}else fcPos++;
+  fcFlip=false;fcShow();}
+function initFc(){
+  document.getElementById('fc-card').addEventListener('click',function(){fcFlip=!fcFlip;fcShow();});
+  document.getElementById('fc-no').addEventListener('click',function(){fcMark('a');});
+  document.getElementById('fc-yes').addEventListener('click',function(){fcMark('g');});
+  document.getElementById('fc-next').addEventListener('click',function(){fcPos++;fcFlip=false;fcShow();});
+  document.getElementById('fc-shuf').addEventListener('click',fcShuffle);
+  document.getElementById('fc-unit').addEventListener('change',fcBuild);
+  document.getElementById('fc-again').addEventListener('change',fcBuild);
+  document.getElementById('fc-reset').addEventListener('click',function(){fcMarks={};lsSet('me_fc',fcMarks);fcBuild();});
+  document.addEventListener('keydown',function(e){var p=document.getElementById('tl-fc');if(!p.classList.contains('active')||!document.getElementById('tl').classList.contains('active'))return;
+    if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'))return;
+    if(e.code==='Space'){e.preventDefault();fcFlip=!fcFlip;fcShow();}else if(e.key==='1')fcMark('a');else if(e.key==='2')fcMark('g');else if(e.key==='ArrowRight'){fcPos++;fcFlip=false;fcShow();}});
+  fcBuild();
+}
+
+var TABST=lsGet('me_tab',{cert:'c1',sub:{}});
+function fixSticky(){var t=document.querySelector('.topnav');if(!t)return;var h=t.offsetHeight;document.querySelectorAll('.subnav').forEach(function(n){n.style.top=h+'px';});}
+function showCert(cert,btn,noScroll){
+  document.querySelectorAll('.cert').forEach(function(c){c.classList.remove('active');});
+  document.querySelectorAll('.topnav .ttab').forEach(function(t){t.classList.remove('active');});
+  document.getElementById(cert).classList.add('active');
+  btn=btn||document.querySelector('.topnav .ttab[data-c="'+cert+'"]');if(btn)btn.classList.add('active');
+  TABST.cert=cert;lsSet('me_tab',TABST);fixSticky();
+  if(!noScroll)window.scrollTo(0,0);
+}
+function showSub(cert,id,noScroll){
   var sec=document.getElementById(cert);
-  sec.querySelectorAll('.subpage').forEach(p=>p.classList.remove('active'));
-  sec.querySelectorAll('.subnav .tab').forEach(t=>t.classList.remove('active'));
+  sec.querySelectorAll('.subpage').forEach(function(p){p.classList.remove('active');});
+  sec.querySelectorAll('.subnav .tab').forEach(function(t){t.classList.remove('active');});
   document.getElementById(id).classList.add('active');
-  event.target.classList.add('active');
-  window.scrollTo(0,0);
+  var b=sec.querySelector('.subnav .tab[onclick*="\''+id+'\'"]');if(b)b.classList.add('active');
+  TABST.sub[cert]=id;lsSet('me_tab',TABST);
+  if(!noScroll)window.scrollTo(0,0);
 }
 function tog(btn){btn.classList.toggle('open');btn.nextElementSibling.classList.toggle('open');}
+document.addEventListener('DOMContentLoaded',function(){
+  try{initCalc();}catch(e){console.error(e);}
+  try{initFc();}catch(e){console.error(e);}
+  Object.keys(TABST.sub||{}).forEach(function(c){if(document.getElementById(c)&&document.getElementById(TABST.sub[c]))showSub(c,TABST.sub[c],true);});
+  if(TABST.cert&&document.getElementById(TABST.cert))showCert(TABST.cert,null,true);
+  fixSticky();window.addEventListener('resize',fixSticky);
+});
 </script>
 </body>
 </html>
